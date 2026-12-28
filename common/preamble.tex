@@ -1,0 +1,42 @@
+% Packages and macros shared by the Japanese and English versions.
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{tikz}
+\usepackage{booktabs,array,tabularx,enumitem}
+\usepackage[labelfont=bf,font=small,labelsep=quad]{caption}
+\input{common/figure-style}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+
+\newcommand{\dg}{^\circ}                 % degree sign
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\vu}{\bm u}                  % unit vector of a direction
+\newcommand{\vp}{\bm p}                  % point of the unit circle
+\newcommand{\vx}{\bm x}
+\newcommand{\vv}{\bm v}
+\newcommand{\ve}{\bm e}
+\newcommand{\vE}{\bm E}
+\newcommand{\vc}{\bm c}
+\newcommand{\vj}{\bm j}                  % vertical unit vector (0,1)
+\newcommand{\vP}{\bm P}
+\newcommand{\vA}{\bm A}
+\newcommand{\vB}{\bm B}
+\newcommand{\Dp}{D^{+}}                  % upper half of the unit disc
+\newcommand{\Ls}{L^{*}}                  % length of a shortest escape path
+
+% \AuthorBlock{name}{affiliation}: author data on the title page.
+% ORCID iD and contact address share one line and are printed only if they are filled in in author.tex.
+\newcommand{\IfAuthorExtra}[2]{\ifdefempty{\AuthorOrcid}{\ifdefempty{\AuthorContact}{#2}{#1}}{#1}}
+\newcommand{\AuthorExtra}{%
+  \ifdefempty{\AuthorOrcid}{}{ORCID: \href{https://orcid.org/\AuthorOrcid}{\AuthorOrcid}%
+    \ifdefempty{\AuthorContact}{}{\qquad}}\AuthorContact}
+\newcommand{\AuthorBlock}[2]{#1\\{\normalsize #2}\IfAuthorExtra{\\{\normalsize\AuthorExtra}}{}}
+% \TitleShift raises the title by the height of that line, so that the text below keeps its place.
+\newcommand{\TitleShift}{\IfAuthorExtra{{\large\vspace{-\baselineskip}}}{}}
+
+\allowdisplaybreaks[1]
+\setlist{itemsep=.25ex,topsep=.6ex,parsep=.25ex,beginpenalty=10000}
+
+% let large figures share a page with text
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.85}

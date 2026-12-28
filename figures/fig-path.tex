@@ -1,0 +1,51 @@
+% Figure 2: the V-shaped path.  Coordinates are computed from the exact values.
+\begin{tikzpicture}
+  %--- (a) the path itself -------------------------------------------------
+  \begin{scope}[x=5.4cm,y=5.4cm]
+    \coordinate (S) at (120:\sideS); \coordinate (K) at (0,0); \coordinate (T) at (60:\sideS);
+    \draw[auxd] (S)--(T);
+    \draw[auxd] (K)--(-60:.20);
+    \draw[route,->] (S)--($(S)!.55!(K)$); \draw[route] (S)--(K);
+    \draw[route,->] (K)--($(K)!.60!(T)$); \draw[route] (K)--(T);
+    \node[dot=pathcol] at (S) {}; \node[dot=pathcol] at (T) {};
+    \draw[aux] (60:.10) arc[start angle=60,end angle=120,radius=.10];
+    \node at (90:.15) {$60^\circ$};
+    \draw[aux,->] (-60:.13) arc[start angle=-60,end angle=60,radius=.13];
+    \node[anchor=west] at (0:.135) {$120^\circ$};
+    \node[anchor=east] at ($(S)!.5!(K)+(-.02,-.01)$) {$s$};
+    \node[anchor=west] at ($(K)!.62!(T)+(.02,-.01)$) {$s$};
+    \node[anchor=south] at (S) {\jaen{始点}{start}};
+    \node[anchor=south] at (T) {\jaen{終点}{end}};
+    \node[anchor=north] at (0,-.20) {(a) \jaen{$s=2\sin15^\circ=0.5176\ldots$}{$s=2\sin15^\circ=0.5176\ldots$}};
+  \end{scope}
+  %--- (b) lengths drawn to scale -----------------------------------------
+  \begin{scope}[shift={(4.05cm,.62cm)},x=4.15cm,y=1cm]
+    \draw[route,draw=auxcol] (0,1.0)--(\longD,1.0);
+    \foreach \x in {0,\longD} \node[dot=auxcol] at (\x,1.0) {};
+    \node[anchor=south west] at (-.02,1.08) {\jaen{まっすぐ歩く場合：}{straight path:} $2\cos15^\circ=1.931\ldots$};
+    \draw[route] (0,0)--(2*\sideS,0);
+    \foreach \x in {0,\sideS,2*\sideS} \node[dot=pathcol] at (\x,0) {};
+    \node[anchor=south west] at (-.02,.08) {\jaen{V字形経路：}{V-shaped path:} $2s=\sqrt6-\sqrt2=1.035\ldots$};
+    \node[anchor=north] at (.5*\longD,-1.70) {(b) \jaen{必要な長さの比較（同じ縮尺）}{required lengths, drawn to the same scale}};
+  \end{scope}
+  %--- (c) three examples --------------------------------------------------
+  \begin{scope}[shift={(-1.55cm,-4.15cm)},x=3.85cm,y=3.85cm]
+    \filldraw[forest] (0,0)--(1,0)--(1+\cXXX,.5)--(\cXXX,.5)--cycle;
+    % start / heading (degrees) / distance walked until the edge is reached.
+    % First two: the edge is reached after the turn; third: before the turn.
+    \draw[route] (.40,.10)--++(14:\sideS)--++(134:.26400);
+    \node[dot=pathcol] at (.40,.10) {}; \node[exitmark] at (.71893,.41507) {};
+    \draw[route] (1.30,.42)--++(215:\sideS)--++(335:.20585);
+    \node[dot=pathcol] at (1.30,.42) {}; \node[exitmark] at (1.06253,.03610) {};
+    \draw[route] (1.35,.30)--++(60:.23094);
+    \node[dot=pathcol] at (1.35,.30) {}; \node[exitmark] at (1.46547,.5) {};
+    \node[anchor=north] at (.93,-.10) {(c) \jaen{出発点と向きの三つの例}{three starting positions and headings}};
+  \end{scope}
+  %--- (d) critical position ----------------------------------------------
+  \begin{scope}[shift={(6.45cm,-4.15cm)},x=3.85cm,y=3.85cm]
+    \filldraw[forest] (0,0)--(1,0)--(1+\cXXX,.5)--(\cXXX,.5)--cycle;
+    \draw[route] ($(1,0)+(135:\sideS)$)--(1,0)--($(1,0)+(75:\sideS)$);
+    \foreach \q in {{($(1,0)+(135:\sideS)$)},{(1,0)},{($(1,0)+(75:\sideS)$)}} \node[exitmark] at \q {};
+    \node[anchor=north] at (.93,-.10) {(d) \jaen{四つの辺すべてに触れる配置}{position touching all four sides}};
+  \end{scope}
+\end{tikzpicture}

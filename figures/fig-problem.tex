@@ -1,0 +1,25 @@
+% Figure 1: the forest and a walker whose position and heading are unknown
+\begin{tikzpicture}[x=6.3cm,y=6.3cm]
+  \coordinate (A) at (0,0); \coordinate (B) at (1,0);
+  \coordinate (C) at (1+\cXXX,.5); \coordinate (D) at (\cXXX,.5);
+  \filldraw[forest] (A)--(B)--(C)--(D)--cycle;
+  % long diagonal
+  \draw[auxd] (A)--(C);
+  \node[rotate=15,fill=woodcol,inner sep=1.5pt,text=auxcol] at ($(A)!.50!(C)$) {$2\cos15^\circ=1.931\ldots$};
+  % acute angle
+  \draw[aux] (.15,0) arc[start angle=0,end angle=30,radius=.15];
+  \node at (7.5:.21) {$30^\circ$};
+  % dimensions
+  \draw[dim] (0,-.045)--node[below]{$1$} (1,-.045);
+  \draw[aux] (C)--(1.95,.5) (B)--(1.95,0);
+  \draw[dim] (1.925,0)--node[right]{$\frac12$} (1.925,.5);
+  % possible situations of the walker
+  \foreach \x/\y/\h in {.52/.075/75, .98/.415/-15, 1.17/.155/200, 1.55/.40/215}{
+    \draw[->,draw=markcol,line width=1.1pt] (\x,\y)--++(\h:.105);
+    \node[dot=markcol] at (\x,\y) {};
+  }
+  \node[text=markcol] at (.56,.065) {?};
+  \node[text=markcol] at (.935,.415) {?};
+  \node[text=markcol] at (1.215,.165) {?};
+  \node[text=markcol] at (1.595,.385) {?};
+\end{tikzpicture}

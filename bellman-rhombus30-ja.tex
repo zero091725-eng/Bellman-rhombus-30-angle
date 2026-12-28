@@ -1,0 +1,403 @@
+% !TeX program = lualatex
+% 日本語版．ビルド方法：latexmk -lualatex bellman-rhombus30-ja.tex
+\DocumentMetadata{lang=ja-JP,pdfversion=1.7,pdfstandard=A-2b}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage[haranoaji,deluxe]{luatexja-preset}
+\newcommand{\jaen}[2]{#1}        % 図のラベルに日本語を用いる
+\input{common/preamble}
+\input{common/author}
+
+\hypersetup{
+  pdftitle={鋭角30°のひし形におけるベルマンの森の問題：最短脱出経路の初等的証明},
+  pdfauthor={\AuthorName},
+  pdfsubject={平面幾何，凸幾何，最短経路},
+  pdfkeywords={ベルマンの森の問題, 脱出経路, ひし形, 幅, 凸多角形},
+  colorlinks=true,linkcolor=pathcol,citecolor=pathcol,urlcolor=pathcol}
+
+\newtheoremstyle{ja}{1ex}{1ex}{\normalfont}{0pt}{\bfseries\gtfamily}{}{1\zw}{}
+\theoremstyle{ja}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\renewcommand{\proofname}{証明}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep.6ex\relax\trivlist\item[\hskip\labelsep\gtfamily\bfseries #1]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+\newcommand{\step}[1]{\par\smallskip\noindent\textgt{#1}\hspace{1\zw}\ignorespaces}
+
+\title{\TitleShift 鋭角 $30\dg$ のひし形におけるベルマンの森の問題\\[.6ex]\large ---最短脱出経路の初等的証明---}
+\author{\AuthorBlock{\AuthorName}{\AffilJa}}
+\date{\DateJa\quad（プレプリント，査読を受けていない）}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+ベルマンの森の問題は，形と大きさは分かっているが，自分の位置と向きは分からない森から，必ず外に出られる経路のうち最も短いものを求める問題である．本稿では，森が一辺 $1$，鋭角 $30\dg$ のひし形である場合を扱い，最短脱出経路の長さが $\sqrt6-\sqrt2=1.03527618\ldots$ であることを証明する．この長さは，一辺 $(\sqrt6-\sqrt2)/2$ の正三角形の $2$ 辺からなる V字形の経路で達成される．証明では，問題を経路の幅に関する条件に言い換え，経路の長さを半円板内の多角形の辺の長さと比べる．用いるのは，平面ベクトル，三角関数，連続関数，および区間の基本的な性質であり，計算機による計算には依存しない．この場合の数値解 $1.035276$ は Deng（arXiv:2611.36757）がすでに報告しており，本稿の値はこれと一致する．本稿で加えるのは，厳密値と，それより短い脱出経路が存在しないことの証明である．調査した範囲では，この場合の厳密な証明は確認できていないが，調査は網羅的なものではない．証明の導出と原稿の作成では，AI が主要な役割を果たした．本稿は，人間の専門家による査読を受けていない．
+\end{abstract}
+
+\noindent\textgt{キーワード：}ベルマンの森の問題，脱出経路，ひし形，幅，凸多角形\\
+\textgt{MSC 2020：}52A40（主），52A38，51M16（副）
+
+%=============================================================================
+\section{問題と結果}
+
+\subsection{問題}
+
+霧の深い森で道に迷った人を考える．この人は，森の形と大きさを正確に知っているが，自分が森のどこにいて，どちらを向いているのかは分からない．そこで，歩く経路の形をあらかじめ一つ決めておき，それに沿って歩くことにする．出発点と最初の向きがどのような場合でも，途中または終点で必ず森の縁に達する経路のうち，最も短いものは何か．この問題は Bellman~\cite{bellman} によるもので，\textbf{ベルマンの森の問題}と呼ばれる~\cite{finchwetzel}．
+
+本稿では，森が一辺の長さ $1$，鋭角 $30\dg$ のひし形である場合を扱う（図\ref{fig:problem}）．
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig-problem}
+  \caption{一辺 $1$，鋭角 $30\dg$ のひし形の森．歩く人は，森の形と大きさを知っているが，自分の位置と向きを知らない（矢印は，あり得る位置と向きの例である）．破線は長い方の対角線を表す．}
+  \label{fig:problem}
+  \vspace{-5mm}% 改ページの調整
+\end{figure}
+
+数学的には次のように定める．ひし形から縁（境界）を除いた部分を $R$ とする．\textbf{経路}とは，平面上の連続な曲線で，長さが有限のものをいう．経路 $Q$ の長さを $\abs Q$ で表す．$Q$ をどのように回転し，どのように平行移動しても $R$ の中に収まらないとき，$Q$ を $R$ の\textbf{脱出経路}という\footnote{ひし形は対角線に関して対称であるから，$Q$ の裏返しを許しても，脱出経路であるかどうかは変わらない．}．$Q$ が脱出経路であることは，出発点を森の中のどこにとり，どの向きに歩き始めても，$Q$ に沿って歩く途中または終点で森の縁に達することと同じである．脱出経路の長さの下限を $\Ls$ で表す．
+
+最も単純な経路は線分である．ひし形の長い方の対角線の長さは $2\cos15\dg=1.9318\ldots$ であり，これより短い線分は対角線に沿って $R$ の中に置ける．したがって，まっすぐ歩く場合には $2\cos15\dg$ の距離が必要である．途中で向きを変える経路を用いると，必要な距離は大幅に短くなる．
+
+\subsection{結果}
+
+\begin{theorem}\label{thm:main}
+一辺 $1$，鋭角 $30\dg$ のひし形 $R$ に対して
+\[
+  \Ls=4\sin15\dg=\sqrt6-\sqrt2=1.0352761804\ldots
+\]
+が成り立つ．この長さは，一辺
+$s=2\sin15\dg=\tfrac12(\sqrt6-\sqrt2)=0.5176380902\ldots$
+の正三角形の $2$ 辺からなる経路で達成される．
+\end{theorem}
+
+この経路を \textbf{V字形経路}と呼ぶ（図\ref{fig:path}）．歩き方は簡単である．好きな向きに距離 $s$ だけまっすぐ進み，$120\dg$ 向きを変え，さらに距離 $s$ だけまっすぐ進めばよい．森の一辺が $1\,\mathrm{km}$ ならば，約 $518\,\mathrm m$ 進んで向きを変え，さらに約 $518\,\mathrm m$ 進むことになる．合計は約 $1.04\,\mathrm{km}$ であり，まっすぐ歩く場合に必要な約 $1.93\,\mathrm{km}$ の約 $54\%$ である．
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/fig-path}
+  \caption{V字形経路．(a) 経路の形．$s$ だけ進み，$120\dg$ 向きを変え，さらに $s$ だけ進む．両端を破線で結ぶと正三角形になる．(b) まっすぐ歩く場合との長さの比較．(c) 青い点から歩き始めた例．丸印の位置で森の縁に達する．(d) 経路が四つの辺すべてに触れる配置．同じ形のまま経路を少しでも縮めると，この向きで森の中に収まってしまう．}
+  \label{fig:path}
+\end{figure}
+
+定理\ref{thm:main} は，V字形経路より短い脱出経路が存在しないことを意味する．同じ長さの脱出経路がほかに存在するかどうかは，本稿では扱わない．
+
+\subsection{先行研究との関係}
+
+最短脱出経路が厳密に求められている森の形は限られている~\cite{finchwetzel,temerevdoria}．ひし形については，鋭角 $60\dg$ の場合の結果が知られており，$60\dg$ より大きい鋭角の場合もそこから従う．Poole と Gerriets~\cite{poolegerriets} は，鋭角が $60\dg$ で長い方の対角線の長さが $1$ のひし形が，長さ $1$ のすべての経路を覆えることを示した．したがって，このひし形では，$1$ より短い経路はどれも縁に触れずに収まる（経路を長さ $1$ に拡大してひし形で覆い，全体を元の縮尺に戻すと，経路はひと回り小さい相似なひし形に収まる）．一方，長い方の対角線と同じ長さの線分は，縁に触れずには収まらない．よって，この線分は最短脱出経路の一つである．鋭角が $60\dg$ より大きいひし形は，長い方の対角線の長さが等しい鋭角 $60\dg$ のひし形を含むから，同じ結論が成り立つ．
+
+これに対して鋭角 $30\dg$ のひし形では，定理\ref{thm:main} のとおり，折れ曲がった脱出経路で，長い方の対角線よりも短いものがある．鋭角 $30\dg$ の場合の数値解は，Deng~\cite{deng} が 2026 年 11 月に公表しており，本稿の値はこれと一致する．調査した範囲では，この場合の厳密な証明は確認できていない．数値解と本稿の証明の違い，および調査の範囲と限界は，第\ref{sec:comparison}節で述べる．
+
+\subsection{証明の方針}
+
+証明は次の三つの段階からなる．
+\begin{enumerate}
+  \item ひし形を $2$ 本の帯の重なりとみなし，脱出経路であるための条件を，経路の幅に関する条件に言い換える（第\ref{sec:width}節）．V字形経路がこの条件を満たすことは，直接確かめられる（第\ref{sec:upper}節）．
+  \item 経路の長さは，いくつかの方向の幅に重みを掛けて加えた値以上であることを示す．重みには，半円板に含まれる多角形の辺の長さを用いる（第\ref{sec:duality}節）．
+  \item どのような脱出経路に対しても，適切な多角形を選べば，段階 $2$ の和が $4\sin15\dg$ 以上になることを示す（第\ref{sec:lower}節）．
+\end{enumerate}
+第\ref{sec:upper}節から $\Ls\le4\sin15\dg$（上界）が，第\ref{sec:lower}節から $\Ls\ge4\sin15\dg$（下界）が得られ，両者を合わせて定理\ref{thm:main} が従う．
+
+%=============================================================================
+\section{幅による言い換え}\label{sec:width}
+
+以下では，角度をすべて度で表す．方向 $\theta$ の単位ベクトルを $\vu(\theta)=(\cos\theta,\sin\theta)$，ベクトルの内積を $\vx\cdot\bm y$ と書く．経路 $Q$ の方向 $\theta$ の\textbf{幅}を
+\[
+  w(\theta)=\max_{\vx\in Q}\vx\cdot\vu(\theta)-\min_{\vx\in Q}\vx\cdot\vu(\theta)
+\]
+と定める．これは，方向 $\theta$ に垂直な $2$ 本の平行線で $Q$ をできるだけ狭く挟んだときの，$2$ 本の線の間隔である（図\ref{fig:width}(b)）．$w$ は $\theta$ の連続関数であり，$w(\theta+180\dg)=w(\theta)$ を満たす．
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/fig-width}
+  \caption{(a) ひし形 $R$ は，境界線を含まない幅 $\frac12$ の $2$ 本の帯の共通部分である．$2$ 本の帯の幅を測る方向は $30\dg$ 異なる．(b) 経路 $Q$ の方向 $\theta$ の幅 $w(\theta)$．}
+  \label{fig:width}
+\end{figure}
+
+\begin{lemma}\label{lem:width}
+経路 $Q$ が $R$ の脱出経路であるための必要十分条件は，すべての $\theta$ に対して
+\begin{equation}\label{eq:escape}
+  w(\theta)\ge\tfrac12\quad\text{または}\quad w(\theta+30\dg)\ge\tfrac12
+\end{equation}
+が成り立つことである．
+\end{lemma}
+
+\begin{proof}
+$R$ の向かい合う辺の間隔は，どちらの組についても $\sin30\dg=\frac12$ である．したがって $R$ は，境界線を含まない幅 $\frac12$ の $2$ 本の帯の共通部分であり，幅を測る方向は $2$ 本の帯で $30\dg$ 異なる（図\ref{fig:width}(a)）．ひし形を回転すると，この $2$ 方向は $\varphi$，$\varphi+30\dg$ と表され，$\varphi$ はすべての値をとる．
+
+この向きのひし形の中に，適当に平行移動した $Q$ が収まるための必要十分条件が
+\begin{equation}\label{eq:fits}
+  w(\varphi)<\tfrac12\quad\text{かつ}\quad w(\varphi+30\dg)<\tfrac12
+\end{equation}
+であることを示す．収まるときに \eqref{eq:fits} が成り立つことは，帯が境界線を含まず，幅を定める最大値と最小値が $Q$ の点で実際にとられることから分かる．逆に \eqref{eq:fits} が成り立つとする．$\vx\cdot\vu(\varphi)$ と $\vx\cdot\vu(\varphi+30\dg)$ が $Q$ 上でとる値の範囲（区間）の中点を，それぞれ $c_1$，$c_2$ とする．$\vu(\varphi)$ と $\vu(\varphi+30\dg)$ は平行でないから，$\vc\cdot\vu(\varphi)=c_1$，$\vc\cdot\vu(\varphi+30\dg)=c_2$ を満たす点 $\vc$ が存在する．$\vc$ がひし形の中心に重なるように $Q$ を平行移動すると，$2$ 方向のどちらについても，$Q$ は帯の中央から両側に $\frac14$ 未満の範囲に収まる．したがって，$Q$ はひし形の中に収まる．
+
+$Q$ を回転することとひし形を逆向きに回転することは同じであるから，$Q$ が脱出経路であるのは，\eqref{eq:fits} を満たす $\varphi$ が存在しないとき，かつそのときに限る．これは，すべての $\theta$ に対して \eqref{eq:escape} が成り立つことにほかならない．
+\end{proof}
+
+%=============================================================================
+\section{V字形経路は脱出経路である（上界）}\label{sec:upper}
+
+\begin{proposition}\label{prop:upper}
+V字形経路は $R$ の脱出経路である．したがって $\Ls\le2s=4\sin15\dg$ である．
+\end{proposition}
+
+\begin{proof}
+V字形経路は，一辺 $s$ の正三角形の $3$ 頂点を通る．したがって，方向 $\theta$ の幅 $w(\theta)$ は，正三角形の各辺を方向 $\theta$ の直線に射影した長さ以上である．正三角形の $3$ 辺の方向は $60\dg$ 間隔で並ぶ．方向 $\theta$ と，それに最も近い辺の方向との差を $\tau$ とすると，その辺の射影の長さは $s\cos\tau$ であるから，$\tau\le15\dg$ のとき
+\begin{equation}\label{eq:Vwidth}
+  w(\theta)\ge s\cos\tau\ge s\cos15\dg=2\sin15\dg\cos15\dg=\sin30\dg=\tfrac12
+\end{equation}
+が成り立つ．
+
+辺の方向から $15\dg$ 以内にある方向は，長さ $30\dg$ の区間をなし，隣り合う区間の間には長さ $30\dg$ のすき間がある（図\ref{fig:dial}）．$\theta$ が辺の方向から $15\dg$ 以内にないときは，ある辺の方向 $\sigma$ に対して $\sigma+15\dg<\theta<\sigma+45\dg$ となる．このとき $\sigma+45\dg<\theta+30\dg<\sigma+75\dg$ であり，$\sigma+60\dg$ は次の辺の方向であるから，$\theta+30\dg$ は辺の方向から $15\dg$ 以内にある．よって，どの $\theta$ についても，$\theta$ と $\theta+30\dg$ の少なくとも一方に \eqref{eq:Vwidth} を適用でき，\eqref{eq:escape} が成り立つ．補題\ref{lem:width} により，V字形経路は脱出経路である．
+\end{proof}
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/fig-dial}
+  \caption{V字形経路の幅が $\frac12$ 以上になる方向．円の中に，両端を上下に並べた V字形経路を示す．どの方向 $\theta$ についても，$\theta$ と $\theta+30\dg$ の少なくとも一方は太線の区間に入る．}
+  \label{fig:dial}
+\end{figure}
+
+%=============================================================================
+\section{長さと幅を比べる不等式}\label{sec:duality}
+
+この節では，経路の長さを，いくつかの方向の幅によって下から評価する不等式を示す．幅やそれに類する量に重みを掛けて加え，経路の長さの下界を得る方法は，他の形の森についても用いられている（たとえば \cite{temerevdoria}）．直観的には，経路の各部分が各方向の幅に寄与できる量には限りがあり，次の補題の多角形 $Z$ の辺の長さは，その寄与を比べるための重みとして働く．
+
+半径 $1$ の円板の上半分を
+\[
+  \Dp=\{(x,y): x^2+y^2\le1,\ y\ge0\}
+\]
+とする．点対称な凸多角形では，どの辺にも，平行な辺がほかにちょうど一つあり，長さは等しい．
+
+\begin{lemma}\label{lem:duality}
+経路 $Q$ の始点から終点に向かうベクトルが $(0,\ell)$，$\ell\ge0$ であるとする．$Z$ を $\Dp$ に含まれる点対称な凸多角形とする．$Z$ の平行な辺の組から $1$ 本ずつ辺を選び，それらの長さを $m_1,\dots,m_k$，方向を $\theta_1,\dots,\theta_k$ とする．このとき
+\begin{equation}\label{eq:duality}
+  \abs Q\ \ge\ \sum_{i=1}^{k}m_i\,w(\theta_i)
+\end{equation}
+が成り立つ．
+\end{lemma}
+
+\begin{proof}
+\step{折れ線の場合に帰着すること．}
+各 $\theta_i$ について，$Q$ 上で $\vx\cdot\vu(\theta_i)$ が最大になる点と最小になる点を一つずつ選ぶ．これらの有限個の点と $Q$ の両端を，$Q$ が通る順に線分で結び，折れ線 $Q'$ を作る．$Q'$ は，$Q$ と両端が同じであり，方向 $\theta_i$ の幅も $Q$ と同じである．また，$\abs{Q'}\le\abs Q$ である．したがって，$Q$ が折れ線の場合に示せばよい．$Q$ の辺（長さ $0$ のものは除く）を順に表すベクトルを $\ve_1,\dots,\ve_n$ とし，$\ve_j=\abs{\ve_j}\vv_j$（$\vv_j$ は単位ベクトル），$\vE=\ve_1+\dots+\ve_n=(0,\ell)$ とおく．
+
+\step{経路について．}
+点が $Q$ に沿って始点から終点まで進み，続いて線分に沿って始点まで戻るとする．この一周の間に，$\vx\cdot\vu(\theta_i)$ は最大値と最小値の両方をとって元の値に戻るから，その増減の総量は $2w(\theta_i)$ 以上である．すなわち
+\begin{equation}\label{eq:loop}
+  2w(\theta_i)\le\sum_{j=1}^{n}\abs{\ve_j\cdot\vu(\theta_i)}+\abs{\vE\cdot\vu(\theta_i)} .
+\end{equation}
+
+\step{多角形について．}
+$Z$ の対称の中心を $\vc$ とし，単位ベクトル $\vv$ の方向の $Z$ の幅を $W(\vv)$ とする．$Z$ は凸であるから，その周を一周する間に，$\vx\cdot\vv$ は最小値から最大値まで増加し，最小値まで減少する．平行な辺は $2$ 本ずつあり，その $2$ 本の長さは等しいから，増減の総量を比べると $\sum_i m_i\abs{\vu(\theta_i)\cdot\vv}=W(\vv)$ である．さらに，$Z$ は $\vc$ に関して対称であるから，$Z$ における $\vx\cdot\vv$ の最大値は $\vc\cdot\vv+\frac12W(\vv)$，最小値は $\vc\cdot\vv-\frac12W(\vv)$ である．$Z$ は半径 $1$ の円板に含まれるから，最大値は $1$ 以下である．よって
+\begin{equation}\label{eq:disc}
+  \sum_{i=1}^{k}m_i\abs{\vu(\theta_i)\cdot\vv}=W(\vv)\le2(1-\vc\cdot\vv) .
+\end{equation}
+また，$Z$ は $y\ge0$ の部分に含まれるから，$\vv=\vj=(0,1)$ のときの最小値は $0$ 以上である．よって
+\begin{equation}\label{eq:height}
+  \sum_{i=1}^{k}m_i\abs{\vu(\theta_i)\cdot\vj}=W(\vj)\le2\,\vc\cdot\vj .
+\end{equation}
+
+\step{結論．}
+\eqref{eq:loop} に $m_i$ を掛けて加え，$\vE=\ell\vj$ であることと \eqref{eq:disc}，\eqref{eq:height} を用いると
+\begin{align*}
+  2\sum_{i=1}^{k}m_iw(\theta_i)
+  &\le\sum_{j=1}^{n}\abs{\ve_j}\sum_{i=1}^{k}m_i\abs{\vu(\theta_i)\cdot\vv_j}
+      +\ell\sum_{i=1}^{k}m_i\abs{\vu(\theta_i)\cdot\vj}\\
+  &\le\sum_{j=1}^{n}2\abs{\ve_j}(1-\vc\cdot\vv_j)+2\ell\,\vc\cdot\vj
+   =2\abs Q-2\,\vc\cdot\vE+2\ell\,\vc\cdot\vj=2\abs Q
+\end{align*}
+となり，\eqref{eq:duality} が得られる．
+\end{proof}
+
+%=============================================================================
+\section{より短い脱出経路は存在しない（下界）}\label{sec:lower}
+
+この節では，$R$ の任意の脱出経路 $Q$ に対して $\abs Q\ge4\sin15\dg$ を示す．幅が $\frac12$ 以上になる方向は，脱出経路によって異なる．そこで，その方向の配置に応じて補題\ref{lem:duality} の多角形を選ぶ．
+
+\subsection{準備}
+
+$Q$ を回転しても，長さも脱出経路であることも変わらない．そこで，$Q$ の終点が始点の真上にある（両者が一致する場合は，向きは任意でよい）とする．幅が $\frac12$ 以上である方向，すなわち $w(\theta)\ge\frac12$ を満たす $\theta$ を\textbf{広い方向}と呼ぶ．$\theta$ と $\theta+180\dg$ は同じ方向とみなす．$w$ は連続であるから，広い方向の全体は閉集合である．すなわち，広い方向の列の極限は広い方向である．補題\ref{lem:width} は次のように言い換えられる．
+\begin{equation}\label{eq:wide}
+  \text{$30\dg$ 異なるどの $2$ 方向についても，少なくとも一方は広い方向である．}
+\end{equation}
+
+凸多角形の周の長さの半分を\textbf{半周長}と呼ぶ．$\Dp$ に含まれる点対称な凸多角形 $Z$ の辺の方向が，すべて広い方向であるとする．このとき，補題\ref{lem:duality} により
+\begin{equation}\label{eq:halfper}
+  \abs Q\ge\tfrac12(m_1+\dots+m_k)=\tfrac12\times(Z\text{ の半周長})
+\end{equation}
+である．したがって，辺の方向がすべて広い方向で，半周長が $8\sin15\dg$ 以上であるような $Z$ を見つければよい．
+
+原点を $O$ とし，原点を中心とする半径 $1$ の円（単位円）の点を
+\[
+  \vp(\theta)=(-\sin\theta,\cos\theta)
+\]
+と書く．$\theta$ は，最も高い点 $(0,1)$ から左回りに測った角度である．$\alpha<\beta<\alpha+180\dg$ のとき，和積の公式により
+\begin{equation}\label{eq:chord}
+  \vp(\alpha)-\vp(\beta)=2\sin\tfrac{\beta-\alpha}2\;\vu\bigl(\tfrac{\alpha+\beta}2\bigr)
+\end{equation}
+である．すなわち，$\vp(\beta)$ から $\vp(\alpha)$ に向かう弦の長さは $2\sin\frac{\beta-\alpha}2$，方向は $\frac{\alpha+\beta}2$ である．
+
+また，$Q$ を左右に反転する（$x$ 座標の符号を変える）と，終点が始点の真上にあることは変わらず，広い方向 $\theta$ は $-\theta$ に移る．\eqref{eq:wide} も引き続き成り立つ．以下では，必要に応じて $Q$ をこのように反転する．
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/fig-polygons}
+  \caption{下界の証明に用いる多角形 $Z$（色を塗った部分）．外側の半円は $\Dp$ の縁である．(a) 方向 $0\dg$ が広い場合の平行四辺形．(b) $a=b=0\dg$ の場合．$\vc$ は対称の中心である．(c) $a<b$ の場合．$\vA$，$\vB$ は，$O$ を中心に $\vP$ を左右へ $60\dg$ 回転した点である．橙色の文字は上側の辺の方向を示す．青い破線は $2$ 本の弦の交点 $\vP$ より先の部分，青い実線はその代わりに両端に加える同じ長さの辺，点線は下側の折れ線を含む台形の縦の辺である．}
+  \label{fig:polygons}
+\end{figure}
+
+\subsection{方向 \texorpdfstring{$0\dg$}{0°} が広い場合}\label{sec:case1}
+
+\eqref{eq:wide} により，$75\dg$ と $105\dg$ の少なくとも一方は広い方向である．$105\dg$ は $-75\dg$ と同じ方向であるから，必要なら $Q$ を反転して，$75\dg$ が広い方向であるとしてよい．
+
+$\vp(90\dg)=(-1,0)$，$\vp(60\dg)$，$\vp(-60\dg)$，$(\sqrt3-1,0)$ を頂点とする平行四辺形を $Z$ とする（図\ref{fig:polygons}(a)）．$4$ 頂点は $\Dp$ に属するから，$Z$ は $\Dp$ に含まれる．\eqref{eq:chord} により，$Z$ の辺の方向は $0\dg$ と $75\dg$，長さはそれぞれ $2\sin60\dg=\sqrt3$ と $2\sin15\dg$ である．したがって，\eqref{eq:halfper} により
+\begin{equation}\label{eq:case1}
+  \abs Q\ge\tfrac12\bigl(\sqrt3+2\sin15\dg\bigr)=1.1248\ldots>4\sin15\dg=1.0352\ldots
+\end{equation}
+である．
+
+\subsection{方向 \texorpdfstring{$0\dg$}{0°} が広くない場合}\label{sec:case2}
+
+まず，用いる方向を選ぶ．
+
+\begin{lemma}\label{lem:select}
+$0\dg$ が広い方向でないとする．このとき，次の条件を満たす $a$，$b$（$-15\dg<a\le b<15\dg$）が存在する．
+\begin{enumerate}[label=(\roman*)]
+  \item $a+45\dg$，$a+15\dg$，$b-15\dg$，$b-45\dg$ は，すべて広い方向である．
+  \item $a<b$ ならば，さらに $a+75\dg$ と $b-75\dg$ も広い方向である．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$0\dg$ が広くないから，\eqref{eq:wide} により $30\dg$ と $-30\dg$ は広い．$a$ を，$30\dg$ から $a+45\dg$ までの方向がすべて広いような $a\in[-15\dg,15\dg]$ のうち最大のものとする．$30\dg$ は広く，広い方向の全体は閉集合であるから，このような $a$ は存在する．同様に，$b-45\dg$ から $-30\dg$ までの方向がすべて広いような $b\in[-15\dg,15\dg]$ のうち最小のものを $b$ とする．
+
+$a<15\dg$ のとき，$a$ の最大性により，$\sigma+45\dg$ が広くない $\sigma>a$ が，$a$ のいくらでも近くに存在する．このような $\sigma$ に対して，\eqref{eq:wide} により $\sigma+15\dg$ と $\sigma+75\dg$ は広い．$\sigma$ を $a$ に近づけると，$a+15\dg$ と $a+75\dg$ も広いことが分かる．$a=15\dg$ のときは，$a+15\dg=30\dg$ が広い．よって，$a+45\dg$ と $a+15\dg$ は常に広く，$a<15\dg$ ならば $a+75\dg$ も広い．左右を入れ替えて考えると，$b-45\dg$ と $b-15\dg$ は常に広く，$b>-15\dg$ ならば $b-75\dg$ も広い．
+
+$a<b$ の場合は，$a<15\dg$ かつ $b>-15\dg$ であるから，この $a$，$b$ が (i)，(ii) を満たす．
+
+$a\ge b$ の場合を考える．$\sigma\in[b,a]$ ならば，$a$，$b$ の定め方により $\sigma+45\dg$ と $\sigma-45\dg$ は広い．また，\eqref{eq:wide} により $\sigma+15\dg$ と $\sigma-15\dg$ の少なくとも一方は広い．$\sigma+15\dg$ が広いような $\sigma\in[b,a]$ の集合と，$\sigma-15\dg$ が広いような $\sigma\in[b,a]$ の集合は，どちらも閉集合であり，前者は $a$ を，後者は $b$ を含み，合わせて区間 $[b,a]$ を覆う．区間は，空でなく互いに交わらない $2$ つの閉集合には分けられないから，両方の集合に属する $\sigma_0$ が存在する．$a$ と $b$ を，ともに $\sigma_0$ に取り直せば，(i) が満たされる．
+
+最後に，$a+15\dg$ と $b-15\dg$ は広く，$0\dg$ は広くないから，$a\ne-15\dg$，$b\ne15\dg$ である．よって $-15\dg<a\le b<15\dg$ である．
+\end{proof}
+
+次に，選んだ方向に平行な辺をもつ多角形を作る．
+
+\begin{lemma}\label{lem:polygon}
+$-15\dg<a\le b<15\dg$ とする．このとき，$\Dp$ に含まれる点対称な凸多角形 $Z$ で，半周長が $8\sin15\dg$ であり，辺の方向がすべて $a+45\dg$，$a+15\dg$，$b-15\dg$，$b-45\dg$，および（$a<b$ の場合に限り）$a+75\dg$，$b-75\dg$ のいずれかであるものが存在する．
+\end{lemma}
+
+\begin{proof}
+構成を図\ref{fig:polygons}(b)，(c) に示す．方向が $a+45\dg$，$a+15\dg$，$b-15\dg$，$b-45\dg$ で長さが $2\sin15\dg$ の $4$ 本の弦をつなぐ．$a<b$ の場合は中央の $2$ 本が交わるので，交点より先の部分を切り取り，同じ長さの辺を両端に加える．
+
+\step{上側の折れ線．}
+$a<b$ のとき，$0\dg<b-a<30\dg$ であるから，$4$ 点 $\vp(a+30\dg)$，$\vp(b)$，$\vp(a)$，$\vp(b-30\dg)$ は単位円上にこの順に並び，弦 $\vp(a+30\dg)\vp(a)$ と弦 $\vp(b)\vp(b-30\dg)$ は交わる．その交点を $\vP$ とする．$a=b$ のときは $\vP=\vp(a)$ とする．この $2$ 本の弦は，$O$ と $\vp(\frac{a+b}2)$ を通る直線に関して互いに対称である．したがって，$\vP$ はこの直線上にあり，$\vP$ から $\vp(a)$ までの距離と $\vp(b)$ までの距離は等しい．この距離を $q$ とする．
+
+$O$ を中心として，$\vP$ を左回りに $60\dg$ 回転した点を $\vA$，右回りに $60\dg$ 回転した点を $\vB$ とする．左回りの $60\dg$ の回転は，弦 $\vp(a+30\dg)\vp(a)$ を弦 $\vp(a+90\dg)\vp(a+60\dg)$ に移す．よって，$\vA$ は弦 $\vp(a+90\dg)\vp(a+60\dg)$ 上の点であり，$\vp(a+60\dg)$ からの距離は $q$ である．同様に，$\vB$ は弦 $\vp(b-60\dg)\vp(b-90\dg)$ 上の点であり，$\vp(b-60\dg)$ からの距離は $q$ である．
+
+$\vA$，$\vp(a+60\dg)$，$\vp(a+30\dg)$，$\vP$，$\vp(b-30\dg)$，$\vp(b-60\dg)$，$\vB$ をこの順に結ぶ折れ線を $C$ とする．\eqref{eq:chord} により，ここに現れた弦の長さはすべて $2\sin15\dg$ であり，$C$ の辺の方向と長さは，左から順に次のとおりである（$a=b$ のときは $q=0$ であり，最初と最後の辺はない）．
+\begin{center}\small
+\begin{tabular}{@{}l*{6}{c}@{}}
+\toprule
+方向 & $a+75\dg$ & $a+45\dg$ & $a+15\dg$ & $b-15\dg$ & $b-45\dg$ & $b-75\dg$\\
+長さ & $q$ & $2\sin15\dg$ & $2\sin15\dg-q$ & $2\sin15\dg-q$ & $2\sin15\dg$ & $q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+長さの合計は $8\sin15\dg$ である．
+
+\step{多角形 $Z$．}
+$C$ の辺の方向は，$-90\dg$ と $90\dg$ の間にあり，左から右へ進むにつれて減少する．したがって，$C$ は上に凸な折れ線である．$\vA$ と $\vB$ の中点を $\vc$ とし，$\vc$ に関して $C$ と点対称な折れ線を $C'$ とする．$C'$ は下に凸で，両端は $C$ と同じであるから，$C$ と $C'$ を合わせると，点対称な凸多角形の周になる．この多角形を $Z$ とする．$Z$ の半周長は $C$ の長さ $8\sin15\dg$ に等しく，辺の方向は補題に述べたとおりである．
+
+\step{$Z$ が $\Dp$ に含まれること．}
+$\vA$ と $\vB$ は，$O$ を中心として $\vP$ を互いに逆向きに $60\dg$ 回転した点であるから，ベクトルとして $\vA+\vB=2\cos60\dg\,\vP=\vP$ である．よって $\vc=\frac12\vP$ であり，$\vc$ に関して $\vP$ と対称な点は $O$ である．$a+15\dg>0\dg>b-15\dg$ であるから，$C$ の最も高い点は $\vP$ である．また，$C$ は上に凸，$C'$ は下に凸であり，両者は両端 $\vA$，$\vB$ を共有するから，$C'$ は線分 $\vA\vB$ より上に出ない．$\vA$ と $\vB$ は $C$ 上の点であるから，$C'$ に $\vP$ より高い点はない．したがって，$C$ の最も高い点 $\vP$ は，$Z$ 全体の最も高い点でもある．$Z$ は $\vc$ に関して対称であるから，$Z$ の最も低い点は $O$ である．したがって，$Z$ は $y\ge0$ の部分に含まれる．
+
+$C$ の頂点は，単位円上またはその弦の上にあるから，$C$ は半径 $1$ の円板に含まれ，したがって $\Dp$ に含まれる．$C'$ は，$\vA$ と $\vB$ を通る $2$ 本の鉛直線の間にあり，線分 $\vA\vB$ より上にも $x$ 軸より下にも出ない．よって $C'$ は，$\vA$，$\vB$，およびこれらから $x$ 軸に下ろした垂線の足を頂点とする台形に含まれる．この $4$ 点は $\Dp$ に属し，$\Dp$ は凸であるから，$C'$ も $\Dp$ に含まれる．以上により，$Z$ は $\Dp$ に含まれる．
+\end{proof}
+
+\subsection{定理\texorpdfstring{\ref{thm:main}}{1} の証明}
+
+命題\ref{prop:upper} により，任意の脱出経路 $Q$ に対して $\abs Q\ge4\sin15\dg$ を示せばよい．方向 $0\dg$ が広い場合は，\eqref{eq:case1} により成り立つ．方向 $0\dg$ が広くない場合は，補題\ref{lem:select} の $a$，$b$ に対して，補題\ref{lem:polygon} の多角形 $Z$ をとる．$Z$ の辺の方向は，すべて広い方向である．したがって，\eqref{eq:halfper} により $\abs Q\ge\frac12\cdot8\sin15\dg=4\sin15\dg$ である．\qed
+
+\medskip
+終点が始点の真上にくるように置いた V字形経路では $w(\pm15\dg)=w(\pm45\dg)=\frac12$ であり，$a=b=0\dg$ の多角形（図\ref{fig:polygons}(b)）を用いると，\eqref{eq:duality} は等式 $4\sin15\dg=4\sin15\dg$ になる．
+
+%=============================================================================
+\section{数値計算による結果との比較}\label{sec:comparison}
+
+\subsection{Deng の数値計算}
+
+Deng~\cite{deng}（2026 年 11 月 27 日）は，長方形，ひし形，平行四辺形，台形などの四角形の森について，最短脱出経路の候補を数値的に求めている．経路を折れ線で表し，複数の初期形状からの探索と局所的な最適化によって短い候補を求め，向きを変えても森の中に収まらないことを数値的に検査する方法である．一辺 $1$，鋭角 $30\dg$ のひし形に対して報告された長さは $1.035276$ であり，図示された経路は V字形である．公開されている原稿の図の座標から計算すると，$2$ 辺の長さはどちらも $0.517638$，$2$ 辺のなす角は $60.0000\dg$ であり，定理\ref{thm:main} の経路と一致する．
+
+同論文は，得られた長さを数値的な候補として示し，最短であることの厳密な証明を今後の課題に挙げている．
+
+\subsection{数値解と証明の違い}
+
+両者の違いを表\ref{tab:comparison} にまとめる．数値的な探索で候補より短い脱出経路が見つからないことは，候補が最短であることを示唆するが，証明にはならない．経路は無数にあり，そのすべてを調べることはできないからである．第\ref{sec:lower}節の下界の証明は，折れ線に限らず，あらゆる脱出経路の長さが $4\sin15\dg$ 以上であることを示している．一方，$30\dg$ の場合の値と経路の形は，数値解として先に公表されていたものであり，本稿がそれらを初めて見いだしたと主張するものではない．
+
+\begin{table}[htb]
+  \centering
+  \caption{鋭角 $30\dg$，一辺 $1$ のひし形についての，Deng の数値解と本稿の結果の比較．}
+  \label{tab:comparison}
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+  \toprule
+   & Deng~\cite{deng} & 本稿\\
+  \midrule
+  方法 & 数値的な探索と最適化 & 手計算で確認できる証明\\
+  最短脱出経路の長さ & $1.035276$（小数第 $6$ 位まで） & $\sqrt6-\sqrt2=1.0352761804\ldots$ \mbox{（厳密値）}\\
+  経路の形 & V字形（図示） & V字形（正三角形の $2$ 辺）\\
+  脱出経路であること（上界） & 数値的に検査 & 証明（命題\ref{prop:upper}）\\
+  より短い脱出経路が存在しないこと（下界） & 証明はなく，今後の課題とされている & 証明（第\ref{sec:lower}節）\\
+  扱う森の範囲 & 多数の四角形 & この $1$ 種類のひし形\\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{先行研究の調査範囲}
+
+鋭角 $30\dg$ のひし形に対する厳密な証明がすでに存在するかどうかを，2026 年 12 月 28 日までに，ウェブと arXiv の検索によって調査した．検索には，Bellman，lost in a forest，escape path，rhombus，worm problem などの語を用いた．また，ベルマンの森の問題とその関連問題を扱う arXiv の論文 $17$ 編\footnote{\cite{deng}，\cite{temerevdoria} と，arXiv:1604.05972，1910.00615，2101.00120，2412.10686，2601.21867，2606.13987，2607.18563，2608.01393，2609.04591，2609.21968，2609.31352，2609.32931，2611.00569，2612.35913，2612.38085．}について，ひし形に関する記述を全文から検索した．この範囲では，該当する証明は確認できていない．ただし，この調査では，概説~\cite{finchwetzel} を含む arXiv 以外の文献の多くについて，本文を確認できていない．したがって，未確認の先行研究が存在する可能性がある．
+
+%=============================================================================
+\section{補足と今後の課題}
+
+\begin{itemize}
+  \item 鋭角 $30\dg$ で一辺の長さが $t$ のひし形では，最短脱出経路の長さは $t(\sqrt6-\sqrt2)$ である．
+  \item 定理\ref{thm:main} は，V字形経路が最短脱出経路の一つであることを示す．最短脱出経路が V字形経路に限られるかどうかは示していない．
+  \item 補題\ref{lem:polygon} の構成では，$30\dg$ の $2$ 倍が $60\dg$ であることを用いた（$\vA+\vB=\vP$ となるのはそのためである）．したがって，本稿の証明を他の角度にそのまま適用することはできない．
+  \item $30\dg$ より小さい一部の鋭角に対する厳密値と，鋭角を $0\dg$ に近づけたときの漸近展開については，計算機援用証明を含む関連研究を別に進めている．その内容は未公開であり，査読も受けていない．本稿の証明はこれに依存しない．$30\dg$ と $60\dg$ の間の鋭角に対する厳密値は，今後の課題である．
+\end{itemize}
+
+%=============================================================================
+\section{AI の利用と検証の状況}
+
+本稿の研究と執筆には，次の AI を用いた．
+\begin{center}\small
+\begin{tabularx}{.94\linewidth}{@{}p{.40\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+開発元 & Anthropic\\
+モデル & Claude Opus 5.6\\
+使用環境 & Claude Code\\
+エフォート（推論に費やす計算量の設定） & 最大\\
+Ultracode（作業を複数の AI エージェントに分担させる設定） & 有効（研究段階と公開前の最終確認．本稿の下界の証明を導き，原稿を作成した段階では無効）\\
+利用時期 & 2026 年 12 月\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+証明の導出で主要な役割を果たしたのは，この AI である．人間と AI の役割の分担は次のとおりである．
+\begin{itemize}
+  \item \textgt{著者（人間）}：問題と研究範囲の選定，経路の幅を用いた条件 \eqref{eq:escape} の提示，文献 \cite{finchwetzel}，\cite{poolegerriets}，\cite{deng} の提示，証明を自己完結させることなど，原稿の要件の指定．
+  \item \textbf{AI}：補題\ref{lem:width} の証明，命題\ref{prop:upper} と補題\ref{lem:duality}--\ref{lem:polygon} の定式化と証明，文献の検索，図の作成，日本語版と英語版の執筆．
+  \item \textbf{AI} \textgt{による検査}：証明に現れる恒等式を数式処理で，不等式と多角形の性質を乱数で生成した多数の例で確認した．また，執筆に用いたものとは別に起動した AI エージェントに，証明の論理と，日本語版と英語版の内容の一致を検査させた．さらに，著者が ChatGPT（OpenAI）でも原稿を確認した．補題\ref{lem:polygon} の証明には，ChatGPT の指摘を受けて補った説明が含まれる．本稿の証明は，これらの検査の結果を前提としていない．
+\end{itemize}
+
+本稿は，人間の専門家による査読も検証も受けていない．AI による検査は，これらに代わるものではない．本稿の主張は，読者自身が証明を確認したうえで利用されたい．
+
+%=============================================================================
+\input{common/references}
+
+\end{document}

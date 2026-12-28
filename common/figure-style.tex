@@ -1,0 +1,27 @@
+% Colours, styles and helper macros shared by all figures (Japanese and English versions).
+% \jaen{日本語}{English} selects the label of the current language; it is defined in the main file.
+\usetikzlibrary{calc,arrows.meta,angles,quotes,decorations.pathreplacing}
+\definecolor{pathcol}{HTML}{1B5FAA}    % path
+\definecolor{markcol}{HTML}{C4501B}    % emphasis
+\definecolor{edgecol}{HTML}{3F6B3A}    % edge of the forest
+\definecolor{woodcol}{HTML}{E7F0E3}    % interior of the forest
+\definecolor{auxcol}{HTML}{5F5F5F}     % auxiliary lines
+\definecolor{stripA}{HTML}{CFE0F3}
+\definecolor{stripB}{HTML}{F8DDCB}
+\tikzset{
+  >={Stealth[length=2mm,width=1.5mm]},
+  forest/.style={draw=edgecol,fill=woodcol,line width=1pt,line join=round},
+  route/.style={draw=pathcol,line width=1.5pt,line join=round,line cap=round},
+  routeafter/.style={draw=pathcol,line width=.8pt,densely dotted,line cap=round},
+  aux/.style={draw=auxcol,line width=.4pt},
+  auxd/.style={draw=auxcol,line width=.4pt,densely dashed},
+  dim/.style={draw=auxcol,line width=.4pt,<->},
+  every node/.style={font=\footnotesize},
+  dot/.style={circle,inner sep=0pt,minimum size=3.6pt,fill=#1},
+  dot/.default={black},
+  exitmark/.style={circle,inner sep=0pt,minimum size=5pt,draw=markcol,line width=1.1pt,fill=white},
+}
+% exact lengths used in the figures (side of the rhombus = 1)
+\pgfmathsetmacro{\sideS}{2*sin(15)}      % s = 2 sin 15 = 0.517638...
+\pgfmathsetmacro{\longD}{2*cos(15)}      % long diagonal = 1.931851...
+\pgfmathsetmacro{\cXXX}{cos(30)}

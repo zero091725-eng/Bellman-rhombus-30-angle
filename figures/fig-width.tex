@@ -1,0 +1,39 @@
+% Figure 3: (a) the rhombus as the intersection of two strips, (b) the width of a path
+\begin{tikzpicture}
+  \begin{scope}[x=3.6cm,y=3.6cm]
+    \fill[stripA] (-1.18,-.25) rectangle (1.18,.25);
+    \begin{scope}[rotate=30]
+      \fill[stripB,fill opacity=.75] (-1.16,-.25) rectangle (1.16,.25);
+      \draw[aux] (-1.16,.25)--(1.16,.25) (-1.16,-.25)--(1.16,-.25);
+      \draw[dim] (1.07,-.25)--node[fill=stripB,inner sep=1.2pt]{$\frac12$} (1.07,.25);
+    \end{scope}
+    \draw[aux] (-1.18,.25)--(1.18,.25) (-1.18,-.25)--(1.18,-.25);
+    \draw[dim] (-1.09,-.25)--node[fill=stripA,inner sep=1.2pt]{$\frac12$} (-1.09,.25);
+    \draw[draw=edgecol,line width=1.2pt,line join=round]
+      ({-.5-.5*\cXXX},-.25)--({.5-.5*\cXXX},-.25)--({.5+.5*\cXXX},.25)--({-.5+.5*\cXXX},.25)--cycle;
+    \node[text=edgecol] at (.47,.13) {$R$};
+    \draw[->,line width=.9pt] (0,0)--(90:.56) node[right,inner sep=2pt] {$\bm u(\varphi)$};
+    \draw[->,line width=.9pt] (0,0)--(120:.56) node[left,inner sep=2pt] {$\bm u(\varphi+30^\circ)$};
+    \draw[aux] (90:.34) arc[start angle=90,end angle=120,radius=.34];
+    \node at (105:.42) {\scriptsize$30^\circ$};
+    \node[anchor=north] at (0,-.90) {(a) \jaen{ひし形は幅 $\frac12$ の2本の帯の重なり}{the rhombus is the intersection of two strips of width $\frac12$}};
+  \end{scope}
+  \begin{scope}[shift={(6.55cm,-1.35cm)},x=5.2cm,y=5.2cm]
+    \def\th{40}
+    \coordinate (A) at (0,0); \coordinate (C) at (30:\sideS); \coordinate (B) at (0,\sideS);
+    % supporting lines perpendicular to u(theta)
+    \pgfmathsetmacro{\wmax}{\sideS*cos(\th-30)}
+    \draw[aux] ($(0,0)+(\th+90:.62)$)--($(0,0)+(\th-90:.22)$);
+    \draw[aux] ($(\th:\wmax)+(\th+90:.52)$)--($(\th:\wmax)+(\th-90:.22)$);
+    \draw[dim,draw=markcol,line width=.9pt] (\th-90:.16)--node[fill=white,inner sep=1.5pt,text=markcol]{$w(\theta)$} ($(\th:\wmax)+(\th-90:.16)$);
+    \draw[route] (A)--(C)--(B);
+    \node[anchor=east] at ($(C)!.55!(B)+(-.0,-.06)$) {$Q$};
+    \begin{scope}[shift={(.50,.47)}]
+      \draw[->,line width=.9pt] (0,0)--(\th:.20) node[right,inner sep=2pt] {$\bm u(\theta)$};
+      \draw[auxd] (0,0)--(.17,0);
+      \draw[aux] (.10,0) arc[start angle=0,end angle=\th,radius=.10];
+      \node at (\th/2:.145) {\scriptsize$\theta$};
+    \end{scope}
+    \node[anchor=north] at (.27,-.3635) {(b) \jaen{経路 $Q$ の方向 $\theta$ の幅}{width of a path $Q$ in the direction $\theta$}};
+  \end{scope}
+\end{tikzpicture}

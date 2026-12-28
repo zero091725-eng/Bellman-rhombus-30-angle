@@ -1,0 +1,75 @@
+% Figure 5: comparison polygons in the upper half of the unit disc.  p(t) = (-sin t, cos t) = (90+t:1)
+\begin{tikzpicture}
+  \tikzset{poly/.style={draw=markcol,fill=markcol!14,line width=1.1pt,line join=round},
+           halfdisc/.style={draw=auxcol,line width=.5pt}}
+  %--- (a) direction 0 is wide --------------------------------------------
+  \begin{scope}[x=2.95cm,y=2.95cm]
+    \filldraw[poly] (-1,0)--(150:1)--(30:1)--({2*\cXXX-1},0)--cycle;
+    \draw[halfdisc] (1,0) arc[start angle=0,end angle=180,radius=1]--cycle;
+    \foreach \t in {180,150,30} \node[dot] at (\t:1) {};
+    \node[dot] at ({2*\cXXX-1},0) {};
+    \node[anchor=south east,inner sep=1.5pt] at (150:1) {$\bm p(60^\circ)$};
+    \node[anchor=south west,inner sep=1.5pt] at (30:1) {$\bm p(-60^\circ)$};
+    \node[anchor=north,inner sep=3pt] at (-.93,0) {$\bm p(90^\circ)$};
+    \node[anchor=north,inner sep=3pt] at ({2*\cXXX-1},0) {$(\sqrt3-1,0)$};
+    \node[anchor=north,inner sep=3pt] at (0,.5) {$\sqrt3$};
+    \node[anchor=west,inner sep=2pt] at (-.93,.22) {$2\sin15^\circ$};
+    \node[anchor=north] at (0,-.22) {(a) \jaen{方向 $0^\circ$ が広い場合}{the direction $0^\circ$ is wide}};
+  \end{scope}
+  %--- (b) a = b = 0 --------------------------------------------------------
+  \begin{scope}[shift={(7.75cm,0)},x=2.95cm,y=2.95cm]
+    \coordinate (o) at ($(150:1)!.5!(30:1)$);              % centre of symmetry
+    \foreach \n/\t in {A/120,B/90,C/60} \coordinate (q\n) at ($(\t:1)!2!(o)$);
+    \filldraw[poly] (150:1)--(120:1)--(90:1)--(60:1)--(30:1)--(qA)--(qB)--(qC)--cycle;
+    \draw[halfdisc] (1,0) arc[start angle=0,end angle=180,radius=1]--cycle;
+    \foreach \t in {150,120,90,60,30} \node[dot] at (\t:1) {};
+    \foreach \n in {A,B,C} \node[dot] at (q\n) {};
+    \node[dot=auxcol] at (o) {}; \node[anchor=north,inner sep=3pt] at (o) {$\bm c$};
+    \node[anchor=north,inner sep=3pt] at (0,0) {$O$};
+    \node[anchor=south east,inner sep=1.5pt] at (150:1) {$\bm p(60^\circ)$};
+    \node[anchor=south east,inner sep=1.5pt] at (120:1) {$\bm p(30^\circ)$};
+    \node[anchor=south,inner sep=2.5pt] at (90:1) {$\bm P=\bm p(0^\circ)$};
+    \node[anchor=south west,inner sep=1.5pt] at (60:1) {$\bm p(-30^\circ)$};
+    \node[anchor=south west,inner sep=1.5pt] at (30:1) {$\bm p(-60^\circ)$};
+    \node[anchor=north] at (0,-.22) {(b) \jaen{$a=b=0^\circ$ の場合}{the case $a=b=0^\circ$}};
+  \end{scope}
+  %--- (c) general case a < b -----------------------------------------------
+  \begin{scope}[shift={(3.9cm,-6.25cm)},x=4.5cm,y=4.5cm]
+    \tikzset{moved/.style={draw=pathcol,line width=1.5pt,line cap=round}}
+    \def\a{-10}\def\b{12}                                 % any -15<a<b<15
+    \pgfmathsetmacro{\rP}{cos(15)/cos(15-(\b-\a)/2)}      % |P|
+    \coordinate (O) at (0,0);
+    \coordinate (P) at ({90+(\a+\b)/2}:\rP);
+    \coordinate (A) at ({90+(\a+\b)/2+60}:\rP);           % P rotated by +60 degrees
+    \coordinate (B) at ({90+(\a+\b)/2-60}:\rP);           % P rotated by -60 degrees
+    \coordinate (A1) at (90+\a+60:1); \coordinate (A2) at (90+\a+30:1);
+    \coordinate (B2) at (90+\b-30:1); \coordinate (B1) at (90+\b-60:1);
+    \coordinate (c) at ($(A)!.5!(B)$);
+    \foreach \n in {A1,A2,P,B2,B1} \coordinate (r\n) at ($(\n)!2!(c)$);   % point reflection in c
+    \filldraw[poly] (A)--(A1)--(A2)--(P)--(B2)--(B1)--(B)--(rA1)--(rA2)--(rP)--(rB2)--(rB1)--cycle;
+    \draw[halfdisc] (1,0) arc[start angle=0,end angle=180,radius=1]--cycle;
+    \draw[moved] (A)--(A1) (B1)--(B);
+    \draw[moved,line width=1.1pt,densely dashed] (P)--(90+\a:1) (P)--(90+\b:1);   % parts beyond the crossing point
+    \draw[auxd] (O)--(A) (O)--(P) (O)--(B);
+    \draw[aux] (O) ++({90+(\a+\b)/2-60}:.17) arc[start angle={90+(\a+\b)/2-60},end angle={90+(\a+\b)/2+60},radius=.17];
+    \node[anchor=south west,inner sep=1pt] at ({90+(\a+\b)/2-34}:.175) {\scriptsize$60^\circ$};
+    \node[anchor=south east,inner sep=1pt] at ({90+(\a+\b)/2+34}:.175) {\scriptsize$60^\circ$};
+    \draw[aux,densely dotted] (A)--(A|-0,0) (B)--(B|-0,0);   % trapezoid containing the lower half
+    \foreach \n in {A,A1,A2,P,B2,B1,B,rA1,rA2,rP,rB2,rB1} \node[dot] at (\n) {};
+    \node[dot=auxcol] at (c) {}; \node[anchor=west,inner sep=4pt] at (c) {$\bm c$};
+    \node[anchor=north,inner sep=3pt] at (O) {$O$};
+    \node[anchor=east,inner sep=4pt] at (A) {$\bm A$};
+    \node[anchor=west,inner sep=4pt] at (B) {$\bm B$};
+    \node[anchor=south east,inner sep=1.5pt] at (A1) {$\bm p(a+60^\circ)$};
+    \node[anchor=south east,inner sep=1.5pt] at (A2) {$\bm p(a+30^\circ)$};
+    \node[anchor=south,inner sep=2.5pt] at ({90+(\a+\b)/2}:1) {$\bm P$};
+    \node[anchor=south west,inner sep=1.5pt] at (B2) {$\bm p(b-30^\circ)$};
+    \node[anchor=south west,inner sep=1.5pt] at (B1) {$\bm p(b-60^\circ)$};
+    \node[anchor=south,inner sep=2pt] at (90+\b:1) {$\bm p(b)$};
+    \node[anchor=south,inner sep=2pt] at (90+\a:1) {$\bm p(a)$};
+    % directions of the upper edges
+    \foreach \U/\V/\lab/\pos/\t in {A/A1/a+75^\circ/west/.5, A1/A2/a+45^\circ/north west/.5, A2/P/a+15^\circ/north west/.1, P/B2/b-15^\circ/north east/.9, B2/B1/b-45^\circ/north east/.5, B1/B/b-75^\circ/east/.5}
+      \node[anchor=\pos,inner sep=3pt,text=markcol] at ($(\U)!\t!(\V)$) {\scriptsize$\lab$};
+    \node[anchor=north] at (0,-.10) {(c) \jaen{$a<b$ の場合（図は $a=-10^\circ$，$b=12^\circ$）}{the case $a<b$ (drawn for $a=-10^\circ$, $b=12^\circ$)}};
+  \end{scope}
+\end{tikzpicture}

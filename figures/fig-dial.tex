@@ -1,0 +1,27 @@
+% Figure 4: directions in which the V-shaped path has width at least 1/2
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\Rad{2.05}
+  \draw[aux] (0,0) circle[radius=\Rad];
+  \foreach \s in {30,90,...,330}{
+    \draw[draw=pathcol,line width=3.4pt] (\s-15:\Rad) arc[start angle=\s-15,end angle=\s+15,radius=\Rad];
+    \draw[auxd] (0,0)--(\s:\Rad);
+  }
+  \foreach \s in {30,90,150} \node at (\s:\Rad+.36) {$\s^\circ$};
+  % the path, drawn with its end points one above the other
+  \begin{scope}[shift={(-.52,-.62)},x=2.4cm,y=2.4cm]
+    \draw[route] (0,0)--(30:\sideS)--(0,\sideS);
+  \end{scope}
+  % a direction outside the arcs and the direction 30 degrees further
+  \draw[->,draw=markcol,line width=1pt] (0,0)--(236:\Rad+.42) node[left,inner sep=3pt,text=markcol] {$\theta$};
+  \draw[->,draw=markcol,line width=1pt] (0,0)--(266:\Rad+.42) node[left,inner sep=3pt,text=markcol] {$\theta+30^\circ$};
+  \draw[->,draw=markcol,line width=.7pt] (236:1.5) arc[start angle=236,end angle=266,radius=1.5];
+  % legend
+  \begin{scope}[shift={(4.55,.55)}]
+    \draw[draw=pathcol,line width=3.4pt] (0,0)--(.7,0);
+    \node[anchor=west,align=left] at (.85,0) {\jaen{辺の方向から $15^\circ$ 以内の方向：$w(\theta)\ge\frac12$}{within $15^\circ$ of the direction of a side: $w(\theta)\ge\frac12$}};
+    \draw[aux] (0,-.62)--(.7,-.62);
+    \node[anchor=west,align=left] at (.85,-.62) {\jaen{それ以外の方向（長さ $30^\circ$ のすき間）}{all other directions (gaps of length $30^\circ$)}};
+    \draw[auxd] (0,-1.24)--(.7,-1.24);
+    \node[anchor=west,align=left] at (.85,-1.24) {\jaen{正三角形の辺の方向（$60^\circ$ 間隔）}{directions of the sides of the triangle ($60^\circ$ apart)}};
+  \end{scope}
+\end{tikzpicture}

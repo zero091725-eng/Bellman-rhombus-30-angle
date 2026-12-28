@@ -1,0 +1,392 @@
+% !TeX program = lualatex
+% English version.  Build with: latexmk -lualatex bellman-rhombus30-en.tex
+\DocumentMetadata{lang=en-GB,pdfversion=1.7,pdfstandard=A-2b}
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\newcommand{\jaen}[2]{#2}        % use the English labels in the figures
+\input{common/preamble}
+\input{common/author}
+
+\hypersetup{
+  pdftitle={Bellman's lost-in-a-forest problem for the rhombus with a 30° angle: an elementary proof of the shortest escape path},
+  pdfauthor={\AuthorName},
+  pdfsubject={{Plane geometry, convex geometry, shortest paths}},
+  pdfkeywords={Bellman's lost-in-a-forest problem, escape path, rhombus, width, convex polygon},
+  colorlinks=true,linkcolor=pathcol,citecolor=pathcol,urlcolor=pathcol}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\hspace{.6em}\ignorespaces}
+
+\title{\TitleShift Bellman's lost-in-a-forest problem\\ for the rhombus with a $30\dg$ angle\\[.6ex]
+  \large An elementary proof of the shortest escape path}
+\author{\AuthorBlock{\AuthorName}{\AffilEn}}
+\date{\DateEn\quad(preprint, not peer-reviewed)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Bellman's lost-in-a-forest problem asks for the shortest path that is certain to lead out of a forest whose shape and size are known, when one's own position and heading are unknown. We treat the forest bounded by a rhombus with side length $1$ and acute angle $30\dg$, and prove that a shortest escape path has length $\sqrt6-\sqrt2=1.03527618\ldots$. This length is attained by a V-shaped path that consists of two sides of an equilateral triangle with side length $(\sqrt6-\sqrt2)/2$. The proof restates the problem as a condition on the width of the path and compares the length of the path with the side lengths of a polygon in a half-disc. It uses basic properties of plane vectors, trigonometric functions, continuous functions and intervals, and does not depend on computer calculations. The numerical value $1.035276$ for this case was reported earlier by Deng (arXiv:2611.36757), and our value agrees with it. What is added here is the exact value and a proof that no shorter escape path exists. In the literature examined, we have not found a rigorous proof for this case, but the search was not exhaustive. AI played the main role in deriving the proof and in preparing the manuscript. This paper has not been reviewed by a human expert.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Bellman's lost-in-a-forest problem, escape path, rhombus, width, convex polygon\\
+\textbf{MSC 2020:} 52A40 (primary), 52A38, 51M16 (secondary)
+
+%=============================================================================
+\section{The problem and the result}
+
+\subsection{The problem}
+
+Imagine a person who is lost in a foggy forest. This person knows the exact shape and size of the forest, but does not know where in the forest they are or which way they are facing. They therefore fix the shape of a path in advance and walk along it. Among all paths that are certain to reach the edge of the forest, during the walk or at its end, whatever the starting point and the initial heading may be, which is the shortest? This question goes back to Bellman~\cite{bellman} and is called \textbf{Bellman's lost-in-a-forest problem}~\cite{finchwetzel}.
+
+In this paper the forest is a rhombus with side length $1$ and acute angle $30\dg$ (Figure~\ref{fig:problem}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig-problem}
+  \caption{A forest in the shape of a rhombus with side length $1$ and acute angle $30\dg$. The walker knows the shape and size of the forest, but not their own position and heading (the arrows show examples of possible positions and headings). The dashed line is the longer diagonal.}
+  \label{fig:problem}
+\end{figure}
+
+The mathematical formulation is as follows. Let $R$ be the rhombus without its edge (boundary). A \textbf{path} is a continuous curve of finite length in the plane, and $\abs Q$ denotes the length of a path $Q$. We call $Q$ an \textbf{escape path} for $R$ if $Q$ does not fit inside $R$, however it is rotated and translated.\footnote{The rhombus is symmetric about its diagonals. Allowing $Q$ to be turned over as well would therefore make no difference to whether it is an escape path.} Equivalently, a walker who follows $Q$ reaches the edge of the forest during the walk or at its end, whatever the starting point in the forest and the initial heading. Let $\Ls$ denote the infimum of the lengths of all escape paths.
+
+The simplest path is a line segment. The longer diagonal of the rhombus has length $2\cos15\dg=1.9318\ldots$, and every shorter segment can be placed inside $R$ along this diagonal. A walker who goes straight ahead therefore needs the distance $2\cos15\dg$. With a path that changes direction, a much shorter distance is enough.
+
+\subsection{The result}
+
+\begin{theorem}\label{thm:main}
+For the rhombus $R$ with side length $1$ and acute angle $30\dg$,
+\[
+  \Ls=4\sin15\dg=\sqrt6-\sqrt2=1.0352761804\ldots .
+\]
+This length is attained by a path that consists of two sides of an equilateral triangle with side length
+$s=2\sin15\dg=\tfrac12(\sqrt6-\sqrt2)=0.5176380902\ldots$.
+\end{theorem}
+
+We call this path the \textbf{V-shaped path} (Figure~\ref{fig:path}). It is easy to follow: walk the distance $s$ straight ahead in any direction, turn by $120\dg$, and walk the distance $s$ straight ahead again. If the sides of the forest are $1\,\mathrm{km}$ long, the walker goes about $518\,\mathrm m$, turns, and goes about $518\,\mathrm m$ more. The total is about $1.04\,\mathrm{km}$, which is about $54\%$ of the approximately $1.93\,\mathrm{km}$ needed when walking straight ahead.
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/fig-path}
+  \caption{The V-shaped path. (a) Its shape: go the distance $s$, turn by $120\dg$, and go the distance $s$ again. Joining the two ends by the dashed line gives an equilateral triangle. (b) Comparison with the length needed when walking straight ahead. (c) Three walks starting at the blue points. The edge of the forest is reached at the circles. (d) A position in which the path touches all four sides. If the path is made even slightly smaller without changing its shape, it fits inside the forest with this heading.}
+  \label{fig:path}
+\end{figure}
+
+Theorem~\ref{thm:main} means that no escape path is shorter than the V-shaped path. Whether other escape paths have the same length is not considered in this paper.
+
+\subsection{Relation to earlier work}
+
+Shortest escape paths are known exactly only for a limited number of forest shapes~\cite{finchwetzel,temerevdoria}. For rhombi, a result is known when the acute angle is $60\dg$, and the case of larger acute angles follows from it. Poole and Gerriets~\cite{poolegerriets} showed that a rhombus with acute angle $60\dg$ whose longer diagonal has length $1$ can cover every path of length $1$. Hence every path shorter than $1$ fits inside this rhombus without touching its edge: enlarge the path to length $1$, cover it by the rhombus, and return to the original scale; the path is then covered by a smaller rhombus of the same shape. A segment as long as the longer diagonal, on the other hand, does not fit without touching the edge. This segment is therefore a shortest escape path. A rhombus with a larger acute angle contains the rhombus with acute angle $60\dg$ whose longer diagonal has the same length, so the same conclusion holds for it.
+
+For the acute angle $30\dg$ the situation is different: by Theorem~\ref{thm:main}, there is an escape path that has a bend and is shorter than the longer diagonal. A numerical solution for this case was published by Deng~\cite{deng} in November 2026, and our value agrees with it. In the literature examined, we have not found a rigorous proof for this case. The difference between the numerical solution and the proof given here, as well as the range and limits of the literature search, are described in Section~\ref{sec:comparison}.
+
+\subsection{Outline of the proof}
+
+The proof has three steps.
+\begin{enumerate}
+  \item We regard the rhombus as the intersection of two strips and restate the condition for an escape path as a condition on the width of the path (Section~\ref{sec:width}). It can be checked directly that the V-shaped path satisfies this condition (Section~\ref{sec:upper}).
+  \item We show that the length of a path is at least a weighted sum of its widths in several directions. The weights are the side lengths of a polygon contained in a half-disc (Section~\ref{sec:duality}).
+  \item We show that, for every escape path, a suitable polygon makes the weighted sum in step 2 at least $4\sin15\dg$ (Section~\ref{sec:lower}).
+\end{enumerate}
+Section~\ref{sec:upper} gives $\Ls\le4\sin15\dg$ (the upper bound), and Section~\ref{sec:lower} gives $\Ls\ge4\sin15\dg$ (the lower bound). Together they prove Theorem~\ref{thm:main}.
+
+%=============================================================================
+\section{Restatement in terms of width}\label{sec:width}
+
+All angles below are given in degrees. We write $\vu(\theta)=(\cos\theta,\sin\theta)$ for the unit vector in the direction $\theta$ and $\vx\cdot\bm y$ for the inner product of vectors. The \textbf{width} of a path $Q$ in the direction $\theta$ is
+\[
+  w(\theta)=\max_{\vx\in Q}\vx\cdot\vu(\theta)-\min_{\vx\in Q}\vx\cdot\vu(\theta).
+\]
+This is the distance between the two parallel lines perpendicular to the direction $\theta$ that enclose $Q$ as tightly as possible (Figure~\ref{fig:width}(b)). The function $w$ is continuous in $\theta$, and $w(\theta+180\dg)=w(\theta)$.
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/fig-width}
+  \caption{(a) The rhombus $R$ is the intersection of two strips of width $\frac12$ without their boundary lines. The directions in which the widths of the two strips are measured differ by $30\dg$. (b) The width $w(\theta)$ of a path $Q$ in the direction $\theta$.}
+  \label{fig:width}
+\end{figure}
+
+\begin{lemma}\label{lem:width}
+A path $Q$ is an escape path for $R$ if and only if, for every $\theta$,
+\begin{equation}\label{eq:escape}
+  w(\theta)\ge\tfrac12\quad\text{or}\quad w(\theta+30\dg)\ge\tfrac12 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In each of the two pairs of opposite sides of $R$, the sides are at distance $\sin30\dg=\frac12$ from each other. Hence $R$ is the intersection of two strips of width $\frac12$ without their boundary lines, and the directions in which their widths are measured differ by $30\dg$ (Figure~\ref{fig:width}(a)). When the rhombus is rotated, these two directions are $\varphi$ and $\varphi+30\dg$, where $\varphi$ takes every value.
+
+We show that some translate of $Q$ fits inside the rhombus in this orientation if and only if
+\begin{equation}\label{eq:fits}
+  w(\varphi)<\tfrac12\quad\text{and}\quad w(\varphi+30\dg)<\tfrac12 .
+\end{equation}
+If a translate fits, then \eqref{eq:fits} holds, because the strips do not contain their boundary lines and the largest and smallest values that define the width are attained at points of $Q$. Conversely, assume \eqref{eq:fits}. Let $c_1$ and $c_2$ be the midpoints of the ranges (intervals) of the values that $\vx\cdot\vu(\varphi)$ and $\vx\cdot\vu(\varphi+30\dg)$ take on $Q$. Since $\vu(\varphi)$ and $\vu(\varphi+30\dg)$ are not parallel, there is a point $\vc$ with $\vc\cdot\vu(\varphi)=c_1$ and $\vc\cdot\vu(\varphi+30\dg)=c_2$. Translate $Q$ so that $\vc$ moves to the centre of the rhombus. Then, in each of the two directions, every point of $Q$ is less than $\frac14$ away from the middle of the strip. Hence $Q$ lies inside the rhombus.
+
+Rotating $Q$ amounts to rotating the rhombus the opposite way. Therefore $Q$ is an escape path if and only if no $\varphi$ satisfies \eqref{eq:fits}, that is, if and only if \eqref{eq:escape} holds for every $\theta$.
+\end{proof}
+
+%=============================================================================
+\section{The V-shaped path is an escape path (upper bound)}\label{sec:upper}
+
+\begin{proposition}\label{prop:upper}
+The V-shaped path is an escape path for $R$. Hence $\Ls\le2s=4\sin15\dg$.
+\end{proposition}
+
+\begin{proof}
+The V-shaped path passes through the three vertices of an equilateral triangle with side length $s$. Its width $w(\theta)$ is therefore at least the length of the projection of each side of the triangle to a line in the direction $\theta$. The directions of the three sides are $60\dg$ apart. Let $\tau$ be the difference between $\theta$ and the nearest direction of a side. The projection of that side has length $s\cos\tau$, so for $\tau\le15\dg$
+\begin{equation}\label{eq:Vwidth}
+  w(\theta)\ge s\cos\tau\ge s\cos15\dg=2\sin15\dg\cos15\dg=\sin30\dg=\tfrac12 .
+\end{equation}
+
+The directions within $15\dg$ of the direction of a side form intervals of length $30\dg$, and neighbouring intervals are separated by gaps of length $30\dg$ (Figure~\ref{fig:dial}). If $\theta$ is not within $15\dg$ of the direction of a side, then $\sigma+15\dg<\theta<\sigma+45\dg$ for the direction $\sigma$ of some side. In this case $\sigma+45\dg<\theta+30\dg<\sigma+75\dg$, and since $\sigma+60\dg$ is the next direction of a side, $\theta+30\dg$ is within $15\dg$ of the direction of a side. Thus, for every $\theta$, \eqref{eq:Vwidth} applies to at least one of $\theta$ and $\theta+30\dg$, and \eqref{eq:escape} holds. By Lemma~\ref{lem:width}, the V-shaped path is an escape path.
+\end{proof}
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/fig-dial}
+  \caption{Directions in which the V-shaped path has width at least $\frac12$. The path is drawn inside the circle with one end above the other. For every direction $\theta$, at least one of $\theta$ and $\theta+30\dg$ lies in an interval marked by a thick line.}
+  \label{fig:dial}
+\end{figure}
+
+%=============================================================================
+\section{An inequality between length and widths}\label{sec:duality}
+
+This section gives an inequality that bounds the length of a path from below by its widths in several directions. Lower bounds for the length of a path obtained from weighted sums of widths or similar quantities have also been used for other forest shapes (see, for example, \cite{temerevdoria}). Roughly speaking, each part of a path can contribute only a limited amount to the widths in the various directions, and the side lengths of the polygon $Z$ in the next lemma serve as weights for comparing these contributions.
+
+Let
+\[
+  \Dp=\{(x,y): x^2+y^2\le1,\ y\ge0\}
+\]
+be the upper half of the disc of radius $1$. In a centrally symmetric convex polygon, every side has exactly one other side that is parallel to it, and the two have equal length.
+
+\begin{lemma}\label{lem:duality}
+Let $Q$ be a path such that the vector from its starting point to its end point is $(0,\ell)$ with $\ell\ge0$. Let $Z$ be a centrally symmetric convex polygon contained in $\Dp$. Choose one side from each pair of parallel sides of $Z$, and let $m_1,\dots,m_k$ be the lengths and $\theta_1,\dots,\theta_k$ the directions of the chosen sides. Then
+\begin{equation}\label{eq:duality}
+  \abs Q\ \ge\ \sum_{i=1}^{k}m_i\,w(\theta_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\step{Reduction to polygonal paths.}
+For each $\theta_i$, choose a point of $Q$ at which $\vx\cdot\vu(\theta_i)$ is largest and a point at which it is smallest. Join these finitely many points and the two ends of $Q$ by line segments, in the order in which $Q$ passes through them, and call the resulting polygonal path $Q'$. It has the same ends as $Q$ and the same width as $Q$ in each direction $\theta_i$, and $\abs{Q'}\le\abs Q$. It is therefore enough to prove the lemma for polygonal paths. Let $\ve_1,\dots,\ve_n$ be the vectors that represent the edges of $Q$ in order, where edges of length $0$ are omitted. We write $\ve_j=\abs{\ve_j}\vv_j$ with unit vectors $\vv_j$, and $\vE=\ve_1+\dots+\ve_n=(0,\ell)$.
+
+\step{The path.}
+Let a point move along $Q$ from the starting point to the end point and then return to the starting point along a line segment. During this round trip, $\vx\cdot\vu(\theta_i)$ takes both its largest and its smallest value and returns to its initial value. The total amount by which it goes up and down is therefore at least $2w(\theta_i)$, that is,
+\begin{equation}\label{eq:loop}
+  2w(\theta_i)\le\sum_{j=1}^{n}\abs{\ve_j\cdot\vu(\theta_i)}+\abs{\vE\cdot\vu(\theta_i)} .
+\end{equation}
+
+\step{The polygon.}
+Let $\vc$ be the centre of symmetry of $Z$, and let $W(\vv)$ be the width of $Z$ in the direction of a unit vector $\vv$. Since $Z$ is convex, $\vx\cdot\vv$ increases from its smallest to its largest value and then decreases to its smallest value during one trip around the boundary of $Z$. The sides come in parallel pairs of equal length, so comparing the total amounts of increase and decrease gives $\sum_i m_i\abs{\vu(\theta_i)\cdot\vv}=W(\vv)$. Moreover, $Z$ is symmetric about $\vc$, so the largest value of $\vx\cdot\vv$ on $Z$ is $\vc\cdot\vv+\frac12W(\vv)$ and the smallest is $\vc\cdot\vv-\frac12W(\vv)$. The polygon $Z$ is contained in the disc of radius $1$, so the largest value is at most $1$. Hence
+\begin{equation}\label{eq:disc}
+  \sum_{i=1}^{k}m_i\abs{\vu(\theta_i)\cdot\vv}=W(\vv)\le2(1-\vc\cdot\vv) .
+\end{equation}
+In addition, $Z$ is contained in the half-plane $y\ge0$, so for $\vv=\vj=(0,1)$ the smallest value is at least $0$. Hence
+\begin{equation}\label{eq:height}
+  \sum_{i=1}^{k}m_i\abs{\vu(\theta_i)\cdot\vj}=W(\vj)\le2\,\vc\cdot\vj .
+\end{equation}
+
+\step{Conclusion.}
+We multiply \eqref{eq:loop} by $m_i$, add over $i$, and use $\vE=\ell\vj$, \eqref{eq:disc} and \eqref{eq:height}:
+\begin{align*}
+  2\sum_{i=1}^{k}m_iw(\theta_i)
+  &\le\sum_{j=1}^{n}\abs{\ve_j}\sum_{i=1}^{k}m_i\abs{\vu(\theta_i)\cdot\vv_j}
+      +\ell\sum_{i=1}^{k}m_i\abs{\vu(\theta_i)\cdot\vj}\\
+  &\le\sum_{j=1}^{n}2\abs{\ve_j}(1-\vc\cdot\vv_j)+2\ell\,\vc\cdot\vj
+   =2\abs Q-2\,\vc\cdot\vE+2\ell\,\vc\cdot\vj=2\abs Q .
+\end{align*}
+This is \eqref{eq:duality}.
+\end{proof}
+
+%=============================================================================
+\section{No escape path is shorter (lower bound)}\label{sec:lower}
+
+In this section we show that $\abs Q\ge4\sin15\dg$ for every escape path $Q$ for $R$. The directions in which the width is at least $\frac12$ depend on the escape path. We therefore choose the polygon of Lemma~\ref{lem:duality} according to the arrangement of these directions.
+
+\subsection{Preparation}
+
+Rotating $Q$ changes neither its length nor the fact that it is an escape path. We may therefore assume that the end point of $Q$ lies directly above its starting point (if the two points coincide, any rotation will do). We call $\theta$ a \textbf{wide direction} if the width in this direction is at least $\frac12$, that is, if $w(\theta)\ge\frac12$. We regard $\theta$ and $\theta+180\dg$ as the same direction. Since $w$ is continuous, the set of wide directions is closed; in other words, a limit of wide directions is a wide direction. Lemma~\ref{lem:width} can be restated as follows:
+\begin{equation}\label{eq:wide}
+  \text{of any two directions that differ by $30\dg$, at least one is wide.}
+\end{equation}
+
+We call half of the perimeter of a convex polygon its \textbf{half-perimeter}. Suppose that $Z$ is a centrally symmetric convex polygon contained in $\Dp$ and that the directions of all its sides are wide. Then Lemma~\ref{lem:duality} gives
+\begin{equation}\label{eq:halfper}
+  \abs Q\ge\tfrac12(m_1+\dots+m_k)=\tfrac12\times(\text{half-perimeter of }Z).
+\end{equation}
+It is therefore enough to find such a polygon $Z$, with all sides in wide directions, whose half-perimeter is at least $8\sin15\dg$.
+
+Let $O$ be the origin. We write the points of the unit circle, that is, the circle of radius $1$ centred at $O$, as
+\[
+  \vp(\theta)=(-\sin\theta,\cos\theta).
+\]
+Here $\theta$ is the angle measured counterclockwise from the highest point $(0,1)$. For $\alpha<\beta<\alpha+180\dg$, the sum-to-product formulas give
+\begin{equation}\label{eq:chord}
+  \vp(\alpha)-\vp(\beta)=2\sin\tfrac{\beta-\alpha}2\;\vu\bigl(\tfrac{\alpha+\beta}2\bigr).
+\end{equation}
+In other words, the chord from $\vp(\beta)$ to $\vp(\alpha)$ has length $2\sin\frac{\beta-\alpha}2$ and direction $\frac{\alpha+\beta}2$.
+
+If $Q$ is reflected left to right (that is, if the sign of the $x$-coordinate is changed), the end point still lies directly above the starting point, and a wide direction $\theta$ becomes $-\theta$. Statement \eqref{eq:wide} remains true. Below we reflect $Q$ in this way whenever this is convenient.
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/fig-polygons}
+  \caption{The polygons $Z$ (shaded) used in the proof of the lower bound. The outer half-circle is the edge of $\Dp$. (a) The parallelogram for the case in which the direction $0\dg$ is wide. (b) The case $a=b=0\dg$. The point $\vc$ is the centre of symmetry. (c) The case $a<b$. The points $\vA$ and $\vB$ arise from $\vP$ by rotations about $O$ by $60\dg$ to the left and to the right. The orange labels give the directions of the upper sides. The blue dashed lines are the parts of the two chords beyond their intersection $\vP$. The blue solid lines are the sides of the same length that are added at the two ends instead. The dotted lines are the vertical sides of a trapezoid that contains the lower polygonal line.}
+  \label{fig:polygons}
+\end{figure}
+
+\subsection{The case in which the direction \texorpdfstring{$0\dg$}{0°} is wide}\label{sec:case1}
+
+By \eqref{eq:wide}, at least one of the directions $75\dg$ and $105\dg$ is wide. Since $105\dg$ is the same direction as $-75\dg$, we may assume, after reflecting $Q$ if necessary, that $75\dg$ is wide.
+
+Let $Z$ be the parallelogram with vertices $\vp(90\dg)=(-1,0)$, $\vp(60\dg)$, $\vp(-60\dg)$ and $(\sqrt3-1,0)$ (Figure~\ref{fig:polygons}(a)). The four vertices belong to $\Dp$, so $Z$ is contained in $\Dp$. By \eqref{eq:chord}, the sides of $Z$ have the directions $0\dg$ and $75\dg$ and the lengths $2\sin60\dg=\sqrt3$ and $2\sin15\dg$, respectively. Hence \eqref{eq:halfper} gives
+\begin{equation}\label{eq:case1}
+  \abs Q\ge\tfrac12\bigl(\sqrt3+2\sin15\dg\bigr)=1.1248\ldots>4\sin15\dg=1.0352\ldots .
+\end{equation}
+
+\subsection{The case in which the direction \texorpdfstring{$0\dg$}{0°} is not wide}\label{sec:case2}
+
+We first select the directions to be used.
+
+\begin{lemma}\label{lem:select}
+Suppose that the direction $0\dg$ is not wide. Then there are $a$ and $b$ with $-15\dg<a\le b<15\dg$ that satisfy the following conditions.
+\begin{enumerate}[label=(\roman*)]
+  \item The directions $a+45\dg$, $a+15\dg$, $b-15\dg$ and $b-45\dg$ are all wide.
+  \item If $a<b$, then $a+75\dg$ and $b-75\dg$ are also wide.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $0\dg$ is not wide, $30\dg$ and $-30\dg$ are wide by \eqref{eq:wide}. Let $a$ be the largest number in $[-15\dg,15\dg]$ such that all directions from $30\dg$ to $a+45\dg$ are wide. Such a number exists, because $30\dg$ is wide and the set of wide directions is closed. Similarly, let $b$ be the smallest number in $[-15\dg,15\dg]$ such that all directions from $b-45\dg$ to $-30\dg$ are wide.
+
+If $a<15\dg$, then, since $a$ is the largest such number, there are $\sigma>a$ arbitrarily close to $a$ for which $\sigma+45\dg$ is not wide. For these $\sigma$, the directions $\sigma+15\dg$ and $\sigma+75\dg$ are wide by \eqref{eq:wide}. Letting $\sigma$ approach $a$, we see that $a+15\dg$ and $a+75\dg$ are also wide. If $a=15\dg$, then $a+15\dg=30\dg$ is wide. Thus $a+45\dg$ and $a+15\dg$ are always wide, and $a+75\dg$ is wide if $a<15\dg$. Exchanging left and right, we find that $b-45\dg$ and $b-15\dg$ are always wide, and that $b-75\dg$ is wide if $b>-15\dg$.
+
+If $a<b$, then $a<15\dg$ and $b>-15\dg$, so these $a$ and $b$ satisfy (i) and (ii).
+
+Now let $a\ge b$. For every $\sigma\in[b,a]$, the directions $\sigma+45\dg$ and $\sigma-45\dg$ are wide by the choice of $a$ and $b$, and at least one of $\sigma+15\dg$ and $\sigma-15\dg$ is wide by \eqref{eq:wide}. The set of $\sigma\in[b,a]$ for which $\sigma+15\dg$ is wide and the set of $\sigma\in[b,a]$ for which $\sigma-15\dg$ is wide are both closed. The first contains $a$, the second contains $b$, and together they cover the interval $[b,a]$. An interval cannot be divided into two disjoint nonempty closed sets, so some $\sigma_0$ belongs to both sets. Replacing both $a$ and $b$ by $\sigma_0$, we obtain (i).
+
+Finally, $a+15\dg$ and $b-15\dg$ are wide and $0\dg$ is not, so $a\ne-15\dg$ and $b\ne15\dg$. Hence $-15\dg<a\le b<15\dg$.
+\end{proof}
+
+Next we construct a polygon whose sides have the selected directions.
+
+\begin{lemma}\label{lem:polygon}
+Let $-15\dg<a\le b<15\dg$. Then there is a centrally symmetric convex polygon $Z$ contained in $\Dp$ whose half-perimeter is $8\sin15\dg$ and whose sides all have one of the directions $a+45\dg$, $a+15\dg$, $b-15\dg$, $b-45\dg$ and (only if $a<b$) $a+75\dg$, $b-75\dg$.
+\end{lemma}
+
+\begin{proof}
+The construction is illustrated in Figure~\ref{fig:polygons}(b) and (c). We join four chords of length $2\sin15\dg$ with the directions $a+45\dg$, $a+15\dg$, $b-15\dg$ and $b-45\dg$. If $a<b$, the two middle chords cross. In this case we cut off the parts beyond the crossing point and add sides of the same length at the two ends.
+
+\step{The upper polygonal line.}
+If $a<b$, then $0\dg<b-a<30\dg$, so the four points $\vp(a+30\dg)$, $\vp(b)$, $\vp(a)$, $\vp(b-30\dg)$ lie on the unit circle in this order, and the chords $\vp(a+30\dg)\vp(a)$ and $\vp(b)\vp(b-30\dg)$ cross. Let $\vP$ be their intersection. If $a=b$, let $\vP=\vp(a)$. The two chords are symmetric to each other about the line through $O$ and $\vp(\frac{a+b}2)$. Hence $\vP$ lies on this line, and its distances from $\vp(a)$ and $\vp(b)$ are equal. Let $q$ be this distance.
+
+Let $\vA$ and $\vB$ be the points obtained by rotating $\vP$ about $O$ by $60\dg$, counterclockwise for $\vA$ and clockwise for $\vB$. The counterclockwise rotation by $60\dg$ takes the chord $\vp(a+30\dg)\vp(a)$ to the chord $\vp(a+90\dg)\vp(a+60\dg)$. Hence $\vA$ is a point of the chord $\vp(a+90\dg)\vp(a+60\dg)$ at distance $q$ from $\vp(a+60\dg)$. In the same way, $\vB$ is a point of the chord $\vp(b-60\dg)\vp(b-90\dg)$ at distance $q$ from $\vp(b-60\dg)$.
+
+Let $C$ be the polygonal line that joins $\vA$, $\vp(a+60\dg)$, $\vp(a+30\dg)$, $\vP$, $\vp(b-30\dg)$, $\vp(b-60\dg)$ and $\vB$ in this order. By \eqref{eq:chord}, all chords mentioned here have length $2\sin15\dg$, and the edges of $C$ have the following directions and lengths, from left to right (if $a=b$, then $q=0$, and there is no first and no last edge).
+\begin{center}\small
+\begin{tabular}{@{}l*{6}{c}@{}}
+\toprule
+direction & $a+75\dg$ & $a+45\dg$ & $a+15\dg$ & $b-15\dg$ & $b-45\dg$ & $b-75\dg$\\
+length & $q$ & $2\sin15\dg$ & $2\sin15\dg-q$ & $2\sin15\dg-q$ & $2\sin15\dg$ & $q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sum of the lengths is $8\sin15\dg$.
+
+\step{The polygon $Z$.}
+The directions of the edges of $C$ lie between $-90\dg$ and $90\dg$ and decrease from left to right. Hence $C$ is a concave polygonal line (it bends downwards from left to right). Let $\vc$ be the midpoint of $\vA$ and $\vB$, and let $C'$ be the image of $C$ under the point reflection in $\vc$. Since $C'$ is convex (it bends upwards from left to right) and has the same ends as $C$, the two polygonal lines together form the boundary of a centrally symmetric convex polygon. Let $Z$ be this polygon. Its half-perimeter is the length $8\sin15\dg$ of $C$, and its sides have the directions stated in the lemma.
+
+\step{$Z$ is contained in $\Dp$.}
+Since $\vA$ and $\vB$ are obtained from $\vP$ by rotations about $O$ by $60\dg$ in opposite directions, we have $\vA+\vB=2\cos60\dg\,\vP=\vP$ as vectors. Hence $\vc=\frac12\vP$, and the point reflection in $\vc$ takes $\vP$ to $O$. Since $a+15\dg>0\dg>b-15\dg$, the highest point of $C$ is $\vP$. Moreover, $C$ is concave, $C'$ is convex, and both have the ends $\vA$ and $\vB$, so $C'$ does not rise above the segment $\vA\vB$. Since $\vA$ and $\vB$ are points of $C$, no point of $C'$ is higher than $\vP$. Hence the highest point $\vP$ of $C$ is also the highest point of the whole polygon $Z$. The polygon $Z$ is symmetric about $\vc$, so its lowest point is $O$. Therefore $Z$ is contained in the half-plane $y\ge0$.
+
+The vertices of $C$ lie on the unit circle or on chords of it, so $C$ is contained in the disc of radius $1$ and hence in $\Dp$. The polygonal line $C'$ stays between the vertical lines through $\vA$ and $\vB$, and it goes neither above the segment $\vA\vB$ nor below the $x$-axis. It is therefore contained in the trapezoid whose vertices are $\vA$, $\vB$ and the feet of the perpendiculars from these two points to the $x$-axis. These four points belong to $\Dp$, and $\Dp$ is convex, so $C'$ is contained in $\Dp$ as well. Hence $Z$ is contained in $\Dp$.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:main}}{1}}
+
+By Proposition~\ref{prop:upper}, it is enough to show that $\abs Q\ge4\sin15\dg$ for every escape path $Q$. If the direction $0\dg$ is wide, this follows from \eqref{eq:case1}. If the direction $0\dg$ is not wide, take $a$ and $b$ from Lemma~\ref{lem:select} and the polygon $Z$ of Lemma~\ref{lem:polygon} for these $a$ and $b$. All sides of $Z$ have wide directions. Hence \eqref{eq:halfper} gives $\abs Q\ge\frac12\cdot8\sin15\dg=4\sin15\dg$.\qed
+
+\medskip
+For the V-shaped path, placed with its end point directly above its starting point, we have $w(\pm15\dg)=w(\pm45\dg)=\frac12$, and with the polygon for $a=b=0\dg$ (Figure~\ref{fig:polygons}(b)) the inequality \eqref{eq:duality} becomes the equality $4\sin15\dg=4\sin15\dg$.
+
+%=============================================================================
+\section{Comparison with numerical results}\label{sec:comparison}
+
+\subsection{Deng's numerical computation}
+
+Deng~\cite{deng} (27 November 2026) numerically determines candidates for shortest escape paths for quadrilateral forests, including rectangles, rhombi, parallelograms and trapezoids. The paths are represented by polygonal lines, short candidates are obtained by a search from several initial shapes and by local optimization, and a numerical check is made that a candidate does not fit inside the forest for any heading. For the rhombus with side length $1$ and acute angle $30\dg$, the reported length is $1.035276$, and the path shown in the figure is V-shaped. From the coordinates in the figure of the publicly available manuscript we computed that both sides of the V have length $0.517638$ and that the angle between them is $60.0000\dg$, in agreement with the path of Theorem~\ref{thm:main}.
+
+That paper presents the lengths as numerical candidates and names a rigorous proof of optimality as future work.
+
+\subsection{Difference between the numerical solution and the proof}
+
+Table~\ref{tab:comparison} summarizes the differences. If a numerical search finds no escape path shorter than the candidate, this suggests that the candidate is shortest, but it is not a proof: there are infinitely many paths, and they cannot all be examined. The proof of the lower bound in Section~\ref{sec:lower} shows that every escape path, polygonal or not, has length at least $4\sin15\dg$. On the other hand, the value and the shape of the path for $30\dg$ had already been published as a numerical solution, and we do not claim to have found them first.
+
+\begin{table}[htb]
+  \centering
+  \caption{Deng's numerical solution and the result of this paper for the rhombus with side length $1$ and acute angle $30\dg$.}
+  \label{tab:comparison}
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+  \toprule
+   & Deng~\cite{deng} & This paper\\
+  \midrule
+  Method & numerical search and optimization & proof that can be checked by hand\\
+  Length of a shortest escape path & $1.035276$ (six decimal places) & $\sqrt6-\sqrt2=1.0352761804\ldots$ (exact value)\\
+  Shape of the path & V-shaped (shown in a figure) & V-shaped (two sides of an equilateral triangle)\\
+  The path is an escape path (upper bound) & checked numerically & proved (Proposition~\ref{prop:upper})\\
+  No shorter escape path exists (lower bound) & not proved; named as future work & proved (Section~\ref{sec:lower})\\
+  Forests considered & many quadrilaterals & only this rhombus\\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Range of the literature search}
+
+We searched the web and arXiv up to 28 December 2026 to find out whether a rigorous proof for the rhombus with acute angle $30\dg$ already exists. The search terms included Bellman, lost in a forest, escape path, rhombus and worm problem. In addition, we searched the full text of $17$ arXiv papers on Bellman's lost-in-a-forest problem and related problems\footnote{\cite{deng}, \cite{temerevdoria} and arXiv:1604.05972, 1910.00615, 2101.00120, 2412.10686, 2601.21867, 2606.13987, 2607.18563, 2608.01393, 2609.04591, 2609.21968, 2609.31352, 2609.32931, 2611.00569, 2612.35913 and 2612.38085.} for statements about rhombi. In this range we have not found such a proof. However, in this search we could not examine the full text of most of the literature outside arXiv, including the survey~\cite{finchwetzel}. Earlier work that we have not seen may therefore exist.
+
+%=============================================================================
+\section{Remarks and future work}
+
+\begin{itemize}
+  \item For a rhombus with acute angle $30\dg$ and side length $t$, a shortest escape path has length $t(\sqrt6-\sqrt2)$.
+  \item Theorem~\ref{thm:main} shows that the V-shaped path is a shortest escape path. It does not show that the V-shaped path is the only one.
+  \item The construction in Lemma~\ref{lem:polygon} uses the fact that twice $30\dg$ is $60\dg$ (this is why $\vA+\vB=\vP$). The proof in this paper therefore cannot be applied to other angles without changes.
+  \item Exact values for some acute angles below $30\dg$ and the asymptotic expansion as the acute angle tends to $0\dg$ are the subject of separate related work of ours, which is in progress and includes computer-assisted proofs. That work is unpublished and has not been peer-reviewed. The proof in this paper does not depend on it. Exact values for acute angles between $30\dg$ and $60\dg$ are left for future work.
+\end{itemize}
+
+%=============================================================================
+\section{Use of AI and state of verification}
+
+The following AI was used for the research and the writing.
+\begin{center}\small
+\begin{tabularx}{.94\linewidth}{@{}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Developer & Anthropic\\
+Model & Claude Opus 5.6\\
+Environment & Claude Code\\
+Effort (setting for the amount of computation spent on reasoning) & maximum\\
+Ultracode (setting in which work is divided among several AI agents) & on (during the research phase and the final check before publication; off while the proof of the lower bound in this paper was derived and the manuscript was written)\\
+Period of use & December 2026\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+This AI played the main role in deriving the proof. The roles of the human author and the AI were divided as follows.
+\begin{itemize}
+  \item \textbf{Author (human):} choice of the problem and of the scope of the work, proposal of condition \eqref{eq:escape} on the widths of a path, provision of the references \cite{finchwetzel}, \cite{poolegerriets} and \cite{deng}, and requirements for the manuscript, such as that the proof be self-contained.
+  \item \textbf{AI:} proof of Lemma~\ref{lem:width}, formulation and proof of Proposition~\ref{prop:upper} and Lemmas~\ref{lem:duality}--\ref{lem:polygon}, literature search, figures, and writing of the Japanese and English versions.
+  \item \textbf{Checks by AI:} the identities in the proof were verified by computer algebra, and the inequalities and the properties of the polygons were tested on many randomly generated examples. In addition, AI agents started separately from the one used for writing examined the logic of the proof and the agreement between the Japanese and English versions. The author also checked the manuscript with ChatGPT (OpenAI), and an explanation in the proof of Lemma~\ref{lem:polygon} was added in response to a point it raised. The proof in this paper does not rely on the results of these checks.
+\end{itemize}
+
+This paper has been neither peer-reviewed nor verified by a human expert. The checks by AI are no substitute for either. Readers are asked to check the proof themselves before using the result.
+
+%=============================================================================
+\input{common/references}
+
+\end{document}
